@@ -1,5 +1,9 @@
 # legendary-fiesta
 
+[![Tests](https://github.com/jonidefjan/legendary-fiesta/actions/workflows/tests.yml/badge.svg)](https://github.com/jonidefjan/legendary-fiesta/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Play](https://img.shields.io/badge/%E2%96%B6_play-jm77os.com.br%2Fgame-7c3aed)](https://jm77os.com.br/game/)
+
 Two things live in this repository:
 
 - **Portfolio** (`index.html`): the personal site of Jonatas Mattos, at [jm77os.com.br](https://jm77os.com.br). English and Portuguese (pt-BR), light and dark themes.
