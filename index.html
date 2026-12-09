@@ -3,11 +3,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title data-i18n="meta.title">Jonatas Mattos · Senior Full Stack Developer</title>
+    <title data-i18n="meta.title">Jonatas Mattos · Senior Front-end Developer, Full Stack Scope</title>
     <meta
       name="description"
       data-i18n-attr="content:meta.description"
-      content="Jonatas Mattos, senior full stack developer based in São Paulo, Brazil. React, Next.js, TypeScript and Node.js, with a focus on web performance and security. Background in game design."
+      content="Jonatas Mattos, senior front-end developer with full stack scope, based in São Paulo, Brazil. React, Next.js, TypeScript and React Native, with NestJS on the back-end. Background in game design."
     />
     <meta name="author" content="Jonatas Mattos" />
     <meta name="robots" content="index, follow" />
@@ -15,9 +15,8 @@
       name="google-site-verification"
       content="hU8wWIliinKS6_AhsewBzvSP_oHWoPMu19Mt1hWCXWc"
     />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f3f0e8" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#040506" />
     <link id="canonical" rel="canonical" href="https://jm77os.com.br/" />
     <link rel="alternate" hreflang="en" href="https://jm77os.com.br/" />
     <link rel="alternate" hreflang="pt-BR" href="https://jm77os.com.br/?lang=pt-BR" />
@@ -30,12 +29,12 @@
     <meta
       property="og:title"
       data-i18n-attr="content:meta.title"
-      content="Jonatas Mattos · Senior Full Stack Developer"
+      content="Jonatas Mattos · Senior Front-end Developer, Full Stack Scope"
     />
     <meta
       property="og:description"
       data-i18n-attr="content:meta.ogDescription"
-      content="React, Next.js, TypeScript and Node.js for 10+ years, with a background in game design. Case studies on performance, security and scale."
+      content="Front-end in React, Next.js and TypeScript for 10+ years, now also React Native, with a background in game design. Case studies on mobile, security and scale."
     />
     <meta property="og:locale" data-i18n-attr="content:meta.ogLocale" content="en_US" />
     <meta property="og:locale:alternate" data-i18n-attr="content:meta.ogLocaleAlt" content="pt_BR" />
@@ -45,32 +44,31 @@
     <meta
       name="twitter:title"
       data-i18n-attr="content:meta.title"
-      content="Jonatas Mattos · Senior Full Stack Developer"
+      content="Jonatas Mattos · Senior Front-end Developer, Full Stack Scope"
     />
     <meta
       name="twitter:description"
       data-i18n-attr="content:meta.twitterDescription"
-      content="React, Next.js, TypeScript and Node.js for 10+ years, with a background in game design."
+      content="Front-end in React, Next.js and TypeScript for 10+ years, with a background in game design."
     />
 
     <link rel="icon" type="image/svg+xml" href="./favicon-jm.svg" />
     <link rel="apple-touch-icon" href="./favicon-jm.svg" />
 
-    <!-- Aplica o tema salvo antes da pintura, para não piscar -->
+    <!-- Aplica o tema antes da pintura, para não piscar: escuro, salvo se a pessoa escolheu o claro -->
     <script>
+      var savedTheme = null;
       try {
-        var savedTheme = localStorage.getItem("theme");
-        if (savedTheme === "light" || savedTheme === "dark") {
-          document.documentElement.dataset.theme = savedTheme;
-        }
+        savedTheme = localStorage.getItem("theme");
       } catch (e) {}
+      document.documentElement.dataset.theme = savedTheme === "light" ? "light" : "dark";
     </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap"
     />
     <link
       rel="stylesheet"
@@ -78,64 +76,72 @@
     />
 
     <style>
-      :root {
-        --paper: #f3f0e8;
-        --paper-2: #ebe7dc;
-        --ink: #191915;
-        --ink-2: #55524a;
-        --rule: #d6d0c2;
-        --rule-strong: #191915;
-        --bar: #191915;
-        --accent: #b93c0b;
-        --selection: #f2c9b4;
-        --serif: "Newsreader", Georgia, "Times New Roman", serif;
-        --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-        --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
-        --header-h: 60px;
-        color-scheme: light;
-      }
-
       /*
-        Tema escuro: papel quase preto e quente, texto creme (nunca branco puro)
-        e linhas discretas. Texto claro em fundo escuro parece mais pesado, por
-        isso a suavização de fonte muda e as divisórias fortes ficam mais baixas.
-        O bloco aparece duas vezes: preferência do sistema e escolha pelo botão.
+        Visual: tema escuro por padrão (o claro é opcional, pelo botão), tokens em
+        :root e redefinidos por [data-theme="light"]. Inter no texto e Geist Mono
+        em rótulos, stack e rodapé. O dourado do Reliquary é o único acento.
       */
-      @media (prefers-color-scheme: dark) {
-        :root:not([data-theme="light"]) {
-          --paper: #121110;
-          --paper-2: #1d1b18;
-          --ink: #e9e4d8;
-          --ink-2: #a0998c;
-          --rule: #2b2925;
-          --rule-strong: #57524a;
-          --bar: #cfc8b9;
-          --accent: #f0864f;
-          --selection: #5a2a14;
-          color-scheme: dark;
-          -webkit-font-smoothing: antialiased;
-          -moz-osx-font-smoothing: grayscale;
-        }
-      }
-
-      :root[data-theme="dark"] {
-        --paper: #121110;
-        --paper-2: #1d1b18;
-        --ink: #e9e4d8;
-        --ink-2: #a0998c;
-        --rule: #2b2925;
-        --rule-strong: #57524a;
-        --bar: #cfc8b9;
-        --accent: #f0864f;
-        --selection: #5a2a14;
+      :root {
+        --bg: #040506;
+        --card: #07080a;
+        --surface: #111214;
+        --badge: #1b1c1e;
+        --border: #363739;
+        --border-soft: #2f3031;
+        --border-strong: #454647;
+        --fg: #ffffff;
+        --fg-2: #9c9c9d;
+        --fg-3: #6a6b6c;
+        --btn-bg: #e6e6e6;
+        --btn-fg: #454647;
+        --accent: #e8c96a;
+        --on-accent: #120f0a;
+        --selection: rgba(232, 201, 106, 0.3);
+        --nav-bg: rgba(4, 5, 6, 0.6);
+        /* Sombra de "tecla": brilho no topo, anel fino e sombra interna embaixo */
+        --key: rgba(255, 255, 255, 0.05) 0 1px 0 0 inset, rgba(255, 255, 255, 0.2) 0 0 0 1px,
+          rgba(0, 0, 0, 0.2) 0 -1px 0 0 inset;
+        --glow-1: rgba(232, 201, 106, 0.2);
+        --glow-2: rgba(20, 60, 163, 0.5);
+        --glow-3: rgba(2, 25, 59, 0.9);
+        --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+        --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+        --header-h: 72px;
         color-scheme: dark;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
       }
 
+      :root[data-theme="light"] {
+        --bg: #f6f6f7;
+        --card: #ffffff;
+        --surface: #efeff1;
+        --badge: #ececee;
+        --border: #dcdcde;
+        --border-soft: #e6e6e8;
+        --border-strong: #c4c4c8;
+        --fg: #0b0c0e;
+        --fg-2: #55565a;
+        --fg-3: #75767b;
+        --btn-bg: #0b0c0e;
+        --btn-fg: #f6f6f7;
+        --accent: #7a5d10;
+        --on-accent: #ffffff;
+        --selection: rgba(122, 93, 16, 0.25);
+        --nav-bg: rgba(246, 246, 247, 0.72);
+        --key: rgba(255, 255, 255, 0.9) 0 1px 0 0 inset, rgba(11, 12, 14, 0.12) 0 0 0 1px,
+          rgba(11, 12, 14, 0.05) 0 -1px 0 0 inset;
+        --glow-1: rgba(190, 150, 40, 0.16);
+        --glow-2: rgba(20, 60, 163, 0.14);
+        --glow-3: rgba(2, 25, 59, 0.08);
+        color-scheme: light;
+        -webkit-font-smoothing: auto;
+        -moz-osx-font-smoothing: auto;
+      }
+
       ::selection {
         background: var(--selection);
-        color: var(--ink);
+        color: var(--fg);
       }
 
       *,
@@ -145,16 +151,21 @@
       }
 
       html {
-        scroll-padding-top: calc(var(--header-h) + 16px);
         -webkit-text-size-adjust: 100%;
+      }
+
+      /* Âncoras: o título não fica atrás do menu fixo (altura do menu + 16px) */
+      section[id] {
+        scroll-margin-top: calc(var(--header-h) + 16px);
       }
 
       body {
         margin: 0;
-        background: var(--paper);
-        color: var(--ink);
-        font: 400 17px/1.6 var(--sans);
+        background: var(--bg);
+        color: var(--fg);
+        font: 400 16px/1.5 var(--sans);
         text-rendering: optimizeLegibility;
+        overflow-x: hidden;
       }
 
       h1,
@@ -176,6 +187,7 @@
         color: inherit;
         text-decoration-thickness: 1px;
         text-underline-offset: 3px;
+        transition: color 0.15s;
       }
 
       a:hover {
@@ -193,7 +205,7 @@
       }
 
       .wrap {
-        max-width: 1120px;
+        max-width: 1200px;
         margin: 0 auto;
         padding-left: 24px;
         padding-right: 24px;
@@ -208,74 +220,151 @@
         left: 16px;
         top: 12px;
         z-index: 20;
-        background: var(--paper);
+        background: var(--card);
         padding: 8px 12px;
+        border-radius: 8px;
       }
 
       .mono {
         font-family: var(--mono);
         font-size: 13px;
-        letter-spacing: 0.02em;
+        font-weight: 400;
       }
 
-      /* ── Cabeçalho ── */
+      /* ── Cartões, botões e selos ── */
+      .card {
+        background: var(--card);
+        border-radius: 16px;
+        box-shadow: var(--key);
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        padding: 8px 12px;
+        border-radius: 8px;
+        background: var(--badge);
+        color: var(--fg);
+        box-shadow: var(--key);
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.25;
+        text-decoration: none;
+      }
+
+      .btn:hover {
+        color: var(--accent);
+      }
+
+      .btn-primary {
+        background: var(--btn-bg);
+        color: var(--btn-fg);
+      }
+
+      .btn-primary:hover {
+        color: var(--btn-fg);
+        background: var(--fg);
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 4px 8px;
+        border-radius: 6px;
+        background: var(--badge);
+        color: var(--fg-2);
+        font-family: var(--mono);
+        font-size: 12px;
+      }
+
+      .media {
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        border-radius: 12px;
+        background: var(--surface);
+        border: 1px solid var(--border-soft);
+      }
+
+      .media video {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* ── Cabeçalho: barra flutuante ── */
       .site-header {
-        position: sticky;
-        top: 0;
+        position: fixed;
+        top: 12px;
+        left: 16px;
+        right: 16px;
         z-index: 10;
-        background: var(--paper);
-        border-bottom: 1px solid var(--rule);
+        max-width: 1168px;
+        margin: 0 auto;
+        background: var(--nav-bg);
+        -webkit-backdrop-filter: blur(48px);
+        backdrop-filter: blur(48px);
+        border: 1px solid var(--border);
+        border-radius: 8px;
       }
 
       .header-inner {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 16px;
-        height: var(--header-h);
+        gap: 8px 16px;
+        padding: 8px 8px 8px 16px;
+        min-height: 48px;
       }
 
       .brand {
-        font-family: var(--serif);
-        font-size: 21px;
+        font-size: 16px;
+        font-weight: 600;
         text-decoration: none;
         white-space: nowrap;
+      }
+
+      .brand:hover {
+        color: var(--fg);
       }
 
       .header-right {
         display: flex;
         align-items: center;
-        gap: 28px;
+        gap: 24px;
       }
 
       .site-nav {
         display: flex;
         align-items: center;
-        gap: 28px;
-        font-size: 15px;
+        gap: 24px;
+        font-size: 14px;
+        font-weight: 500;
       }
 
       .site-nav a {
-        color: var(--ink-2);
+        color: var(--fg-2);
         text-decoration: none;
       }
 
       .site-nav a:hover {
-        color: var(--ink);
+        color: var(--fg);
       }
 
-      .site-nav .nav-game {
+      .nav-game {
         color: var(--accent);
+        font-size: 14px;
         font-weight: 500;
-        padding: 5px 12px;
-        border: 1px solid currentColor;
-        border-radius: 2px;
+        text-decoration: none;
+        padding: 6px 12px;
+        border-radius: 8px;
+        background: var(--badge);
+        box-shadow: var(--key);
         white-space: nowrap;
       }
 
-      .site-nav .nav-game:hover {
+      .nav-game:hover {
         background: var(--accent);
-        color: var(--paper);
+        color: var(--on-accent);
       }
 
       .header-tools {
@@ -286,47 +375,43 @@
 
       .lang {
         display: flex;
-        border: 1px solid var(--rule);
-        border-radius: 2px;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: var(--key);
       }
 
       .lang button,
       .theme-toggle {
         display: grid;
         place-items: center;
-        height: 30px;
+        height: 32px;
         border: 0;
         background: transparent;
-        color: var(--ink-2);
+        color: var(--fg-2);
         cursor: pointer;
       }
 
       .lang button {
         min-width: 32px;
-        padding: 0 6px;
+        padding: 0 8px;
         font-family: var(--mono);
         font-size: 12px;
-        letter-spacing: 0.04em;
-      }
-
-      .lang button + button {
-        border-left: 1px solid var(--rule);
       }
 
       .lang button:hover,
       .theme-toggle:hover {
-        color: var(--ink);
+        color: var(--fg);
       }
 
       .lang button[aria-pressed="true"] {
-        background: var(--ink);
-        color: var(--paper);
+        background: var(--btn-bg);
+        color: var(--btn-fg);
       }
 
       .theme-toggle {
         width: 32px;
-        border: 1px solid var(--rule);
-        border-radius: 2px;
+        border-radius: 8px;
+        box-shadow: var(--key);
       }
 
       .theme-toggle svg {
@@ -334,235 +419,244 @@
         height: 16px;
       }
 
-      /* Mostra a lua no tema claro (vai para o escuro) e o sol no escuro */
-      .icon-sun {
+      /* Sol no tema escuro (vai para o claro) e lua no claro */
+      .icon-moon {
         display: none;
       }
 
-      @media (prefers-color-scheme: dark) {
-        :root:not([data-theme="light"]) .icon-sun {
-          display: block;
-        }
-
-        :root:not([data-theme="light"]) .icon-moon {
-          display: none;
-        }
+      :root[data-theme="light"] .icon-sun {
+        display: none;
       }
 
-      :root[data-theme="dark"] .icon-sun {
+      :root[data-theme="light"] .icon-moon {
         display: block;
       }
 
-      :root[data-theme="dark"] .icon-moon {
-        display: none;
+      /* ── Abertura: primeira tela inteira, com brilho desfocado ── */
+      .hero {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-height: 100vh;
+        min-height: 100svh;
+        padding-top: calc(var(--header-h) + 48px);
+        padding-bottom: 48px;
+        overflow: hidden;
       }
 
-      /* ── Abertura ── */
-      .hero {
-        padding-top: clamp(56px, 10vw, 112px);
-        padding-bottom: clamp(48px, 7vw, 80px);
+      .hero-glow {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        filter: blur(64px);
+        background: radial-gradient(40% 50% at 78% 28%, var(--glow-1), transparent 70%),
+          radial-gradient(50% 60% at 90% 70%, var(--glow-2), transparent 70%),
+          radial-gradient(60% 70% at 55% 100%, var(--glow-3), transparent 70%),
+          radial-gradient(35% 45% at 20% 0%, var(--glow-2), transparent 70%);
+      }
+
+      .hero-inner {
+        position: relative;
+        z-index: 1;
+        width: 100%;
       }
 
       .kicker {
-        color: var(--ink-2);
+        color: var(--fg-2);
+        font-size: 11px;
+        font-weight: 500;
         text-transform: uppercase;
-        letter-spacing: 0.08em;
-        margin-bottom: 20px;
+        letter-spacing: 0.8px;
+        margin-bottom: 24px;
       }
 
       h1 {
-        font-family: var(--serif);
-        font-weight: 400;
-        font-size: clamp(3.2rem, 10vw, 7.5rem);
-        line-height: 0.95;
-        letter-spacing: -0.025em;
+        font-weight: 600;
+        font-size: clamp(2.5rem, 8vw, 4rem);
+        line-height: 1.1;
+        letter-spacing: 0.2px;
       }
 
       .lede {
-        font-family: var(--serif);
-        font-size: clamp(1.3rem, 2.6vw, 1.75rem);
-        line-height: 1.4;
-        max-width: 34em;
-        margin-top: 32px;
+        font-size: 20px;
+        line-height: 1.5;
+        color: var(--fg-2);
+        max-width: 38em;
+        margin-top: 24px;
       }
 
       .facts {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 24px;
-        margin-top: clamp(40px, 6vw, 72px);
-        padding-top: 20px;
-        border-top: 1px solid var(--rule-strong);
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 64px;
+      }
+
+      .facts > div {
+        padding: 24px;
+        background: var(--card);
+        border-radius: 16px;
+        box-shadow: var(--key);
       }
 
       .facts dt {
         font-family: var(--mono);
-        font-size: 12px;
+        font-size: 11px;
+        font-weight: 500;
         text-transform: uppercase;
-        letter-spacing: 0.08em;
-        color: var(--ink-2);
-        margin-bottom: 6px;
+        letter-spacing: 0.8px;
+        color: var(--fg-2);
+        margin-bottom: 8px;
       }
 
       .facts dd {
         font-size: 15px;
         line-height: 1.5;
+        overflow-wrap: anywhere;
       }
 
       /* ── Seções ── */
       .section {
-        display: grid;
-        grid-template-columns: 200px minmax(0, 1fr);
-        gap: 24px 56px;
-        padding-top: clamp(48px, 7vw, 88px);
-        padding-bottom: clamp(48px, 7vw, 88px);
-        border-top: 1px solid var(--rule);
+        padding-top: clamp(64px, 9vw, 96px);
+        padding-bottom: clamp(64px, 9vw, 96px);
       }
 
       .section-head h2 {
-        position: sticky;
-        top: calc(var(--header-h) + 24px);
-        font-family: var(--serif);
-        font-weight: 400;
-        font-size: 1.9rem;
+        font-weight: 600;
+        font-size: 32px;
         line-height: 1.15;
+        letter-spacing: 0.2px;
+        margin-bottom: 24px;
       }
 
       .section-intro {
-        color: var(--ink-2);
-        max-width: 38em;
-        margin-bottom: 40px;
+        color: var(--fg-2);
+        max-width: 40em;
+        margin-bottom: 32px;
       }
 
       h3 {
-        font-size: 1.15rem;
-        font-weight: 600;
-        line-height: 1.35;
+        font-size: 20px;
+        font-weight: 500;
+        line-height: 1.3;
       }
 
       /* ── Casos ── */
-      .case {
+      .cases {
         display: grid;
-        grid-template-columns: 170px minmax(0, 1fr);
-        gap: 12px 32px;
-        padding: 32px 0;
-        border-top: 1px solid var(--rule);
+        gap: 16px;
       }
 
-      .case:first-of-type {
-        border-top: 0;
-        padding-top: 0;
+      .case {
+        display: grid;
+        grid-template-columns: 200px minmax(0, 1fr);
+        gap: 16px 32px;
+        padding: 24px;
       }
 
       .case-figure {
-        font-family: var(--serif);
-        font-size: 3.2rem;
+        font-size: 3rem;
+        font-weight: 600;
         line-height: 1;
         color: var(--accent);
-        letter-spacing: -0.02em;
+        letter-spacing: 0.2px;
       }
 
       .case-figure small {
         display: block;
         font-family: var(--mono);
         font-size: 12px;
-        letter-spacing: 0.04em;
-        color: var(--ink-2);
-        margin-top: 10px;
+        font-weight: 400;
+        letter-spacing: 0;
+        color: var(--fg-2);
+        margin-top: 12px;
       }
 
       .case-body p {
-        margin-top: 10px;
-        max-width: 40em;
+        margin-top: 8px;
+        max-width: 42em;
+        color: var(--fg-2);
       }
 
       .case-body .result {
         font-weight: 500;
+        color: var(--fg);
       }
 
-      .layers {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 20px;
-        margin-top: 20px;
-        font-size: 15px;
-      }
-
-      .layers h4 {
-        margin: 0 0 6px;
-        font-family: var(--mono);
-        font-size: 12px;
-        font-weight: 400;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        color: var(--ink-2);
-      }
-
-      .layers li + li {
-        margin-top: 2px;
+      .case-body .media {
+        margin-top: 24px;
+        max-width: 560px;
       }
 
       .shares {
-        margin-top: 20px;
-        max-width: 34em;
+        margin-top: 24px;
+        max-width: 38em;
       }
 
       .share {
         display: grid;
-        grid-template-columns: 12em minmax(0, 1fr) 3.2em;
+        grid-template-columns: 14em minmax(0, 1fr) 3.2em;
         align-items: center;
         gap: 16px;
         padding: 8px 0;
-        border-bottom: 1px solid var(--rule);
+        border-bottom: 1px solid var(--border-soft);
         font-size: 15px;
       }
 
       .share-bar {
         height: 6px;
-        background: var(--paper-2);
+        border-radius: 3px;
+        background: var(--surface);
       }
 
       .share-bar span {
         display: block;
         height: 100%;
-        background: var(--bar);
+        border-radius: 3px;
+        background: var(--accent);
       }
 
       .share-pct {
         text-align: right;
       }
 
-      /* ── Reliquary (seção Projetos, comentada no HTML por enquanto) ── */
+      /* ── Projetos ── */
+      /* O Reliquary é um cartão escuro nos dois temas, como a tela do jogo */
       .reliquary {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        background: #120f0a;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        align-items: center;
+        background: #0d0b08;
         color: #d4c4a0;
-        border: 1px solid #3a2e1e;
+        border-radius: 20px;
+        box-shadow: rgba(255, 255, 255, 0.05) 0 1px 0 0 inset, rgba(232, 201, 106, 0.22) 0 0 0 1px;
       }
 
       .rq-text {
-        padding: clamp(24px, 4vw, 44px);
+        padding: clamp(24px, 4vw, 40px);
       }
 
       .rq-label {
         color: #a08860;
+        font-size: 11px;
+        font-weight: 500;
         text-transform: uppercase;
-        letter-spacing: 0.08em;
-        font-size: 12px;
+        letter-spacing: 0.8px;
       }
 
       .rq-title {
-        font-family: "Cinzel", var(--serif);
+        font-family: "Cinzel", var(--sans);
         font-weight: 600;
         font-size: clamp(2.2rem, 4.5vw, 3rem);
         letter-spacing: 0.06em;
         color: #e8c96a;
-        margin: 10px 0 16px;
+        margin: 8px 0 16px;
       }
 
       .rq-text p + p {
-        margin-top: 12px;
+        margin-top: 16px;
       }
 
       .rq-stack {
@@ -572,57 +666,75 @@
       .rq-play {
         display: inline-block;
         margin-top: 24px;
-        padding: 11px 18px;
-        background: #c9a84c;
+        padding: 8px 12px;
+        background: #e8c96a;
         color: #120f0a;
-        font-weight: 600;
+        font-size: 14px;
+        font-weight: 500;
         text-decoration: none;
-        border-radius: 2px;
+        border-radius: 8px;
       }
 
       .rq-play:hover {
-        background: #e8c96a;
+        background: #f3dd8e;
         color: #120f0a;
       }
 
-      .rq-art {
-        display: flex;
-        align-items: flex-end;
-        background: #0f0c14;
-        border-left: 1px solid #3a2e1e;
+      .rq-media {
+        padding: 24px;
       }
 
-      .rq-scene {
-        display: block;
-        width: 100%;
-        height: auto;
+      .rq-media .media {
+        background: #0f0c14;
+        border-color: #3a2e1e;
       }
 
       .projects {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0 40px;
-        margin-top: 40px;
+        gap: 16px;
+        margin-top: 16px;
       }
 
-      .projects li {
-        padding: 20px 0;
-        border-top: 1px solid var(--rule);
+      .project {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 24px;
       }
 
-      .projects p {
-        color: var(--ink-2);
+      .project .media {
+        margin-bottom: 8px;
+      }
+
+      .project p {
+        color: var(--fg-2);
         font-size: 15px;
-        margin-top: 4px;
       }
 
-      .projects .status {
-        display: block;
-        margin-top: 8px;
-        color: var(--ink-2);
+      .project .stack {
+        color: var(--fg-2);
+        font-size: 12px;
+      }
+
+      .project .badge {
+        align-self: flex-start;
+        margin-top: auto;
+      }
+
+      .project .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: auto;
+        padding-top: 8px;
       }
 
       /* ── Experiência ── */
+      .jobs-card {
+        padding: 24px;
+      }
+
       .jobs {
         width: 100%;
         border-collapse: collapse;
@@ -630,8 +742,8 @@
       }
 
       .jobs td {
-        padding: 18px 16px 18px 0;
-        border-top: 1px solid var(--rule);
+        padding: 16px 16px 16px 0;
+        border-top: 1px solid var(--border-soft);
         vertical-align: top;
       }
 
@@ -640,14 +752,18 @@
         padding-top: 0;
       }
 
+      .jobs tr:last-child td {
+        padding-bottom: 0;
+      }
+
       .jobs .period {
-        width: 9.5em;
+        width: 10.5em;
         white-space: nowrap;
-        color: var(--ink-2);
+        color: var(--fg-2);
       }
 
       .jobs .where {
-        width: 15em;
+        width: 16em;
       }
 
       .jobs .where strong {
@@ -657,37 +773,52 @@
       }
 
       .jobs .where span {
-        color: var(--ink-2);
+        color: var(--fg-2);
       }
 
       .jobs td:last-child {
         padding-right: 0;
+        color: var(--fg-2);
       }
 
       /* ── Ferramentas ── */
       .tools {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 28px 40px;
+        gap: 16px;
+      }
+
+      .tools > div {
+        padding: 24px;
+        background: var(--card);
+        border-radius: 16px;
+        box-shadow: var(--key);
       }
 
       .tools dt {
         font-weight: 600;
-        margin-bottom: 4px;
+        margin-bottom: 8px;
       }
 
       .tools dd {
-        color: var(--ink-2);
+        color: var(--fg-2);
         font-size: 15px;
       }
 
       /* ── Formação ── */
+      .edu {
+        padding: 24px;
+        background: var(--card);
+        border-radius: 16px;
+        box-shadow: var(--key);
+      }
+
       .edu li {
         display: grid;
-        grid-template-columns: 9.5em minmax(0, 1fr);
+        grid-template-columns: 10.5em minmax(0, 1fr);
         gap: 16px;
-        padding: 12px 0;
-        border-top: 1px solid var(--rule);
+        padding: 16px 0;
+        border-top: 1px solid var(--border-soft);
         font-size: 15px;
       }
 
@@ -696,39 +827,45 @@
         padding-top: 0;
       }
 
+      .edu li:last-child {
+        padding-bottom: 0;
+      }
+
       .edu .period,
       .edu .school {
-        color: var(--ink-2);
+        color: var(--fg-2);
       }
 
       .langs {
-        margin-top: 28px;
+        margin-top: 24px;
         font-size: 15px;
+        color: var(--fg-2);
       }
 
       /* ── Contato ── */
       .contact-mail {
         display: inline-block;
-        font-family: var(--serif);
-        font-size: clamp(1.7rem, 5vw, 3.2rem);
-        line-height: 1.15;
+        font-size: clamp(1.5rem, 5vw, 2.5rem);
+        font-weight: 600;
+        line-height: 1.2;
+        letter-spacing: 0.2px;
         text-decoration-color: var(--accent);
         text-decoration-thickness: 2px;
         text-underline-offset: 8px;
-        word-break: break-word;
+        overflow-wrap: anywhere;
       }
 
       .contact-links {
         display: flex;
         flex-wrap: wrap;
-        gap: 12px 32px;
-        margin-top: 28px;
+        gap: 8px;
+        margin-top: 32px;
       }
 
       .site-footer {
-        border-top: 1px solid var(--rule);
+        border-top: 1px solid var(--border-soft);
         padding: 24px 0 40px;
-        color: var(--ink-2);
+        color: var(--fg-2);
       }
 
       .footer-inner {
@@ -740,42 +877,76 @@
 
       /* ── Responsivo ── */
       @media (max-width: 900px) {
-        .section {
-          grid-template-columns: minmax(0, 1fr);
-        }
-
-        .section-head h2 {
-          position: static;
-        }
-
         .facts {
-          grid-template-columns: repeat(2, 1fr);
+          grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
         .reliquary {
           grid-template-columns: minmax(0, 1fr);
         }
 
-        .rq-art {
-          border-left: 0;
-          border-top: 1px solid #3a2e1e;
+        .rq-media {
+          padding: 0 24px 24px;
         }
       }
 
       @media (max-width: 720px) {
-        .header-right {
-          gap: 12px;
+        :root {
+          --header-h: 96px;
         }
 
-        .site-nav a:not(.nav-game) {
+        /* Duas linhas: marca, Reliquary, idioma e tema em cima; os links embaixo */
+        .header-inner {
+          flex-wrap: wrap;
+          gap: 0 8px;
+          padding: 8px 8px 4px 16px;
+        }
+
+        .brand {
+          margin-right: auto;
+        }
+
+        .header-right {
+          display: contents;
+        }
+
+        .nav-game {
+          order: 1;
+          display: inline-flex;
+          align-items: center;
+          min-height: 32px;
+        }
+
+        .header-tools {
+          order: 2;
+        }
+
+        .site-nav {
+          order: 3;
+          width: 100%;
+          flex-wrap: nowrap;
+          gap: 16px;
+          overflow-x: auto;
+          padding: 2px 8px 4px 0;
+          scrollbar-width: none;
+        }
+
+        .site-nav::-webkit-scrollbar {
           display: none;
+        }
+
+        .site-nav a {
+          flex: 0 0 auto;
+          display: inline-flex;
+          align-items: center;
+          min-height: 32px;
+          font-size: 14px;
         }
 
         .case {
           grid-template-columns: minmax(0, 1fr);
         }
 
-        .layers,
         .projects,
         .tools {
           grid-template-columns: minmax(0, 1fr);
@@ -799,8 +970,8 @@
         }
 
         .jobs tr {
-          padding: 18px 0;
-          border-top: 1px solid var(--rule);
+          padding: 16px 0;
+          border-top: 1px solid var(--border-soft);
         }
 
         .jobs tr:first-child {
@@ -808,14 +979,19 @@
           padding-top: 0;
         }
 
+        .jobs tr:last-child {
+          padding-bottom: 0;
+        }
+
         .jobs td,
-        .jobs tr:first-child td {
+        .jobs tr:first-child td,
+        .jobs tr:last-child td {
           border: 0;
           padding: 0;
         }
 
         .jobs .where {
-          margin: 4px 0 6px;
+          margin: 4px 0 8px;
         }
       }
 
@@ -825,16 +1001,17 @@
           padding-right: 16px;
         }
 
-        .header-inner {
-          gap: 8px;
+        .site-header {
+          left: 8px;
+          right: 8px;
         }
 
         .brand {
-          font-size: 18px;
+          font-size: 15px;
         }
 
-        .site-nav .nav-game {
-          padding: 5px 8px;
+        .nav-game {
+          padding: 6px 8px;
         }
 
         .nav-game-verb {
@@ -847,7 +1024,33 @@
 
         .edu li {
           grid-template-columns: minmax(0, 1fr);
-          gap: 2px;
+          gap: 4px;
+        }
+
+        .jobs-card,
+        .edu {
+          padding: 16px;
+        }
+
+        .case,
+        .project,
+        .tools > div,
+        .facts > div {
+          padding: 16px;
+        }
+
+        .rq-media {
+          padding: 0 16px 16px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        a {
+          transition: none;
         }
       }
     </style>
@@ -863,8 +1066,8 @@
             "alternateName": "Jonatas de Souza Mattos",
             "url": "https://jm77os.com.br/",
             "email": "mailto:jonidefjan@gmail.com",
-            "jobTitle": "Senior Full Stack Developer",
-            "worksFor": { "@type": "Organization", "name": "Wescore" },
+            "jobTitle": "Senior Front-end Developer, Full Stack Scope",
+            "worksFor": { "@type": "Organization", "name": "WeScore" },
             "address": {
               "@type": "PostalAddress",
               "addressLocality": "São Paulo",
@@ -882,6 +1085,7 @@
               "TypeScript",
               "Node.js",
               "NestJS",
+              "React Native",
               "Web performance",
               "Web application security",
               "Game design"
@@ -923,22 +1127,22 @@
     <a class="skip" href="#content" data-i18n="skip">Skip to content</a>
 
     <header class="site-header">
-      <div class="wrap header-inner">
+      <div class="header-inner">
         <a class="brand" href="#content">Jonatas Mattos</a>
         <div class="header-right">
           <nav class="site-nav" aria-label="Main" data-i18n-attr="aria-label:nav.label">
             <a href="#work" data-i18n="nav.work">Work</a>
-            <!-- <a href="#projects" data-i18n="nav.projects">Projects</a> -->
+            <a href="#projects" data-i18n="nav.projects">Projects</a>
             <a href="#experience" data-i18n="nav.experience">Experience</a>
             <a href="#contact" data-i18n="nav.contact">Contact</a>
-            <a class="nav-game" href="./game/"><span class="nav-game-verb" data-i18n="nav.play">Play</span> Reliquary</a>
           </nav>
+          <a class="nav-game" href="./game/"><span class="nav-game-verb" data-i18n="nav.play">Play</span> Reliquary</a>
           <div class="header-tools">
             <div class="lang" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.label">
               <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
               <button type="button" data-lang="pt-BR" lang="pt-BR" aria-pressed="false">PT</button>
             </div>
-            <button type="button" class="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode">
+            <button type="button" class="theme-toggle" aria-label="Switch to light mode" title="Switch to light mode">
               <svg class="icon-moon" viewBox="0 0 16 16" aria-hidden="true">
                 <path d="M13.5 9.8A5.5 5.5 0 0 1 6.2 2.5a5.5 5.5 0 1 0 7.3 7.3Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
               </svg>
@@ -953,33 +1157,37 @@
     </header>
 
     <main id="content">
-      <section class="hero wrap" aria-labelledby="name">
-        <p class="kicker mono" data-i18n="hero.kicker">Senior full stack developer · São Paulo, Brazil</p>
-        <h1 id="name">Jonatas Mattos</h1>
-        <p class="lede" data-i18n="hero.lede">
-          I've been building front-ends in React, Next.js and TypeScript for
-          over ten years, and back-ends in Node.js and NestJS when the product
-          calls for it. I come from game design, and it shows in how I treat
-          interaction, feedback and performance.
-        </p>
-        <dl class="facts">
-          <div>
-            <dt data-i18n="facts.nowLabel">Now</dt>
-            <dd data-i18n="facts.now">Full stack developer at Wescore since July 2024</dd>
-          </div>
-          <div>
-            <dt data-i18n="facts.openLabel">Open to</dt>
-            <dd data-i18n="facts.open">Senior full stack or front-end roles, remote or hybrid in São Paulo</dd>
-          </div>
-          <div>
-            <dt data-i18n="facts.eduLabel">Education</dt>
-            <dd data-i18n="facts.edu">Game design (UNIFACS) and digital games (FATEC)</dd>
-          </div>
-          <div>
-            <dt data-i18n="facts.contactLabel">Contact</dt>
-            <dd><a href="mailto:jonidefjan@gmail.com">jonidefjan@gmail.com</a></dd>
-          </div>
-        </dl>
+      <section class="hero" aria-labelledby="name">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="wrap hero-inner">
+          <p class="kicker mono" data-i18n="hero.kicker">Senior front-end developer, full stack scope · São Paulo, Brazil</p>
+          <h1 id="name">Jonatas Mattos</h1>
+          <p class="lede" data-i18n="hero.lede">
+            I've been building front-ends in React, Next.js and TypeScript for
+            over ten years, and today also a mobile app in React Native, with
+            NestJS on the back-end when the product calls for it. I come from
+            game design, and it shows in how I treat interaction, feedback and
+            detail.
+          </p>
+          <dl class="facts">
+            <div>
+              <dt data-i18n="facts.nowLabel">Now</dt>
+              <dd data-i18n="facts.now">Front-end developer at WeScore since July 2024</dd>
+            </div>
+            <div>
+              <dt data-i18n="facts.openLabel">Open to</dt>
+              <dd data-i18n="facts.open">Senior full stack or front-end roles, remote or hybrid in São Paulo</dd>
+            </div>
+            <div>
+              <dt data-i18n="facts.eduLabel">Education</dt>
+              <dd data-i18n="facts.edu">Game design (UNIFACS) and digital games (FATEC)</dd>
+            </div>
+            <div>
+              <dt data-i18n="facts.contactLabel">Contact</dt>
+              <dd><a href="mailto:jonidefjan@gmail.com">jonidefjan@gmail.com</a></dd>
+            </div>
+          </dl>
+        </div>
       </section>
 
       <section id="work" class="section wrap" aria-labelledby="work-title">
@@ -988,108 +1196,95 @@
         </div>
         <div>
           <p class="section-intro" data-i18n="work.intro">
-            Case studies from Wescore, an e-commerce and corporate benefits
+            Case studies from WeScore, a corporate incentives and rewards
             platform. The code belongs to the client, so I describe the
-            problem, what I changed and the outcome.
+            problem, what I did and the outcome.
           </p>
 
-          <article class="case">
-            <p class="case-figure"><span data-i18n="case1.figure">7.6 s</span><small data-i18n="case1.figureLabel">p95 image load</small></p>
-            <div class="case-body">
-              <h3 data-i18n="case1.title">Slow images on the storefront</h3>
-              <p data-i18n="case1.body">
-                Each session loaded about 110 images, and the Chrome DevTools
-                trace recorded 290 resources per page load. At p95, images took
-                7.6 s. I measured it, isolated the bottleneck and fixed it with
-                lazy loading, Next.js Image, caching, compression and an Azure
-                CDN, without touching the data architecture.
-              </p>
-              <p class="result" data-i18n="case1.result">About 40% less data transferred per session.</p>
-            </div>
-          </article>
-
-          <article class="case">
-            <p class="case-figure"><span data-i18n="case2.figure">88k</span><small data-i18n="case2.figureLabel">products in the catalog</small></p>
-            <div class="case-body">
-              <h3 data-i18n="case2.title">One catalog, many suppliers</h3>
-              <p data-i18n="case2.body">
-                I integrated more than 88,000 products from supplier APIs that
-                all work differently, including Casas Bahia, Extra and Ponto
-                Frio. Every white-label store reads that catalog in real time.
-              </p>
-            </div>
-          </article>
-
-          <article class="case">
-            <p class="case-figure"><span>3</span><small data-i18n="case3.figureLabel">security layers</small></p>
-            <div class="case-body">
-              <h3 data-i18n="case3.title">Passed an external pentest</h3>
-              <p data-i18n="case3.body">
-                The platform went through an external penetration test with the
-                protection layers I implemented.
-              </p>
-              <div class="layers">
-                <div>
-                  <h4 data-i18n="case3.transport">Transport</h4>
-                  <ul>
-                    <li data-i18n="case3.transport1">HTTPS/TLS in every environment</li>
-                    <li data-i18n="case3.transport2">CSP, HSTS and other headers</li>
-                    <li data-i18n="case3.transport3">CORS restricted per environment</li>
-                  </ul>
-                </div>
-                <div>
-                  <h4 data-i18n="case3.session">Session</h4>
-                  <ul>
-                    <li data-i18n="case3.session1">JWT with refresh token rotation</li>
-                    <li>OAuth2 / SSO</li>
-                    <li data-i18n="case3.session3">Email-based MFA</li>
-                  </ul>
-                </div>
-                <div>
-                  <h4 data-i18n="case3.app">Application</h4>
-                  <ul>
-                    <li data-i18n="case3.app1">Role-based access control</li>
-                    <li data-i18n="case3.app2">CSRF and XSS protection</li>
-                    <li data-i18n="case3.app3">Zod validation and rate limiting</li>
-                  </ul>
+          <div class="cases">
+            <article class="case card">
+              <p class="case-figure"><span>3</span><small data-i18n="case1.figureLabel">decoders in sequence</small></p>
+              <div class="case-body">
+                <h3 data-i18n="case1.title">A boleto reader in the phone's browser</h3>
+                <p data-i18n="case1.body">
+                  Paying a boleto on the phone meant typing 47 digits by hand.
+                  I built a reader that runs in the mobile browser and takes the
+                  code from the camera, a photo or a PDF. It tries three
+                  decoders in sequence, each one picking up where the previous
+                  one fails, and checks every result against the FEBRABAN rules
+                  before showing it.
+                </p>
+                <p class="result" data-i18n="case1.result">A boleto read in seconds, with no server and no typing.</p>
+                <div class="media">
+                  <video muted loop playsinline preload="none" poster="media/boleto-reader.jpg" aria-label="Recording of the boleto reader in a mobile browser, reading a boleto and showing the decoded data" data-i18n-attr="aria-label:media.boleto">
+                    <source src="media/boleto-reader.mp4" type="video/mp4" />
+                  </video>
                 </div>
               </div>
-            </div>
-          </article>
+            </article>
 
-          <article class="case">
-            <p class="case-figure"><span>80%</span><small data-i18n="case4.figureLabel">of the storefront</small></p>
-            <div class="case-body">
-              <h3 data-i18n="case4.title">One codebase, three apps</h3>
-              <p data-i18n="case4.body">
-                The same code powers three white-label systems. This is my share
-                of each one:
-              </p>
-              <div class="shares">
-                <div class="share">
-                  <span data-i18n="case4.share1">Storefront, including cart and checkout</span>
-                  <span class="share-bar"><span style="width: 80%"></span></span>
-                  <span class="share-pct mono">~80%</span>
-                </div>
-                <div class="share">
-                  <span data-i18n="case4.share2">Per-client back office</span>
-                  <span class="share-bar"><span style="width: 50%"></span></span>
-                  <span class="share-pct mono">~50%</span>
-                </div>
-                <div class="share">
-                  <span data-i18n="case4.share3">Central back office</span>
-                  <span class="share-bar"><span style="width: 20%"></span></span>
-                  <span class="share-pct mono">~20%</span>
+            <article class="case card">
+              <p class="case-figure"><span>93%</span><small data-i18n="case2.figureLabel">of the app's code</small></p>
+              <div class="case-body">
+                <h3 data-i18n="case2.title">A biometric session in the React Native app</h3>
+                <p data-i18n="case2.body">
+                  The app had to keep people signed in without leaving a usable
+                  token on the device. I tied the session token to biometrics,
+                  stored in the Android Keystore and the iOS Keychain, so
+                  reading it takes the user's fingerprint or face. The flow is
+                  covered by 47 tests that run in CI.
+                </p>
+                <p class="result" data-i18n="case2.result">A session that stays on the device and only opens with the user's biometrics.</p>
+              </div>
+            </article>
+
+            <article class="case card">
+              <p class="case-figure"><span>26</span><small data-i18n="case3.figureLabel">screens in ~7 weeks</small></p>
+              <div class="case-body">
+                <h3 data-i18n="case3.title">One portal, many campaigns</h3>
+                <p data-i18n="case3.body">
+                  Each incentive campaign has its own rules and look, but they
+                  all share one participant portal. I built 26 screens in about
+                  seven weeks, and of the 78 screens in the portal today I wrote
+                  67. This is my share of the code in each application today:
+                </p>
+                <div class="shares">
+                  <div class="share">
+                    <span data-i18n="case3.share1">Mobile app (React Native)</span>
+                    <span class="share-bar"><span style="width: 93%"></span></span>
+                    <span class="share-pct mono">93%</span>
+                  </div>
+                  <div class="share">
+                    <span data-i18n="case3.share2">Participant portal</span>
+                    <span class="share-bar"><span style="width: 48%"></span></span>
+                    <span class="share-pct mono">48%</span>
+                  </div>
+                  <div class="share">
+                    <span data-i18n="case3.share3">Manager portal</span>
+                    <span class="share-bar"><span style="width: 42%"></span></span>
+                    <span class="share-pct mono">42%</span>
+                  </div>
                 </div>
               </div>
-            </div>
-          </article>
+            </article>
+
+            <article class="case card">
+              <p class="case-figure"><span>MFA</span><small data-i18n="case4.figureLabel">on sensitive operations</small></p>
+              <div class="case-body">
+                <h3 data-i18n="case4.title">Security and fraud prevention</h3>
+                <p data-i18n="case4.body">
+                  Accounts hold personal data and rewards, so I hardened the
+                  platform in layers: multi-factor authentication on sensitive
+                  operations, a Content Security Policy with nonce, Subresource
+                  Integrity on third-party scripts and an alert that tells users
+                  when their personal data changes in a suspicious way.
+                </p>
+                <p class="result" data-i18n="case4.result">Fewer ways in, and a clear signal when something looks wrong.</p>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
-
-      <!--
-        Seção Projetos escondida por enquanto. Para reativar, remova este
-        comentário e o comentário do link "Projects" no menu.
 
       <section id="projects" class="section wrap" aria-labelledby="projects-title">
         <div class="section-head">
@@ -1101,109 +1296,74 @@
               <p class="rq-label mono" data-i18n="rq.label">Original game · in development, playable</p>
               <h3 class="rq-title">Reliquary</h3>
               <p data-i18n="rq.body">
-                A roguelite auto-battler for the browser. The hero fights alone
-                against waves that keep getting stronger; you pick weapons,
-                armor and relics and watch the combinations work, or break, in
-                the middle of combat.
+                A roguelite auto-battler for the browser, in 3D with a
+                pixel-art look. The hero fights alone against waves that keep
+                getting stronger; you pick weapons, armor and relics and watch
+                the combinations work, or break, in the middle of combat.
               </p>
-              <p class="rq-stack mono" data-i18n="rq.stack">Plain JavaScript · Canvas 2D · Web Audio · no libraries</p>
+              <p class="rq-stack mono" data-i18n="rq.stack">Plain JavaScript · Three.js (WebGL) · Web Audio · no build · 474 tests</p>
               <a class="rq-play" href="./game/" data-i18n="rq.play">Play in the browser</a>
             </div>
-            <div class="rq-art">
-            <svg
-              class="rq-scene"
-              viewBox="0 0 400 240"
-              role="img"
-              aria-label="Reliquary scene: ruins, torches and a moon over the battlefield"
-              data-i18n-attr="aria-label:rq.sceneLabel"
-            >
-              <rect width="400" height="132" fill="#0f0c14" />
-              <rect y="132" width="400" height="108" fill="#16110a" />
-              <g fill="#c8b48f" opacity="0.6">
-                <circle cx="40" cy="28" r="1" />
-                <circle cx="96" cy="54" r="1" />
-                <circle cx="150" cy="18" r="1" />
-                <circle cx="212" cy="40" r="1" />
-                <circle cx="268" cy="14" r="1" />
-                <circle cx="70" cy="86" r="1" />
-                <circle cx="190" cy="78" r="1" />
-              </g>
-              <circle cx="340" cy="46" r="20" fill="#d4c4a0" />
-              <circle cx="347" cy="40" r="17" fill="#0f0c14" />
-              <g fill="#1f1912">
-                <rect x="112" y="92" width="16" height="40" />
-                <rect x="106" y="82" width="5" height="10" />
-                <rect x="129" y="84" width="5" height="8" />
-                <rect x="192" y="80" width="16" height="52" />
-                <rect x="186" y="70" width="5" height="10" />
-                <rect x="209" y="72" width="5" height="8" />
-                <rect x="272" y="96" width="16" height="36" />
-                <rect x="266" y="86" width="5" height="10" />
-                <rect x="289" y="88" width="5" height="8" />
-              </g>
-              <line x1="0" y1="132" x2="400" y2="132" stroke="#3a2e1e" stroke-width="1.5" />
-              <g>
-                <rect x="58" y="110" width="4" height="22" fill="#3a2e1e" />
-                <ellipse cx="60" cy="104" rx="4" ry="8" fill="#ff9a20" />
-                <ellipse cx="60" cy="108" rx="2" ry="4" fill="#ffcc60" />
-                <rect x="338" y="110" width="4" height="22" fill="#3a2e1e" />
-                <ellipse cx="340" cy="104" rx="4" ry="8" fill="#ff9a20" />
-                <ellipse cx="340" cy="108" rx="2" ry="4" fill="#ffcc60" />
-              </g>
-              <g stroke="#5a4a2e" stroke-width="5" stroke-linecap="round">
-                <line x1="110" y1="186" x2="104" y2="206" />
-                <line x1="110" y1="186" x2="116" y2="206" />
-              </g>
-              <path d="M96 190 L124 190 L120 160 L100 160 Z" fill="#2a2018" stroke="#5a4a2e" />
-              <circle cx="110" cy="150" r="11" fill="#c4a880" />
-              <path d="M99 148 A11 11 0 0 1 121 148 Z" fill="#3a2a18" />
-              <line x1="122" y1="168" x2="146" y2="150" stroke="#e8c96a" stroke-width="3" stroke-linecap="round" />
-              <g fill="#8a7d63">
-                <circle cx="262" cy="160" r="10" />
-                <rect x="254" y="170" width="16" height="22" rx="2" />
-                <circle cx="318" cy="166" r="9" />
-                <rect x="311" y="175" width="14" height="18" rx="2" />
-              </g>
-              <g fill="#cc3333">
-                <circle cx="258" cy="159" r="1.8" />
-                <circle cx="266" cy="159" r="1.8" />
-                <circle cx="315" cy="165" r="1.6" />
-                <circle cx="322" cy="165" r="1.6" />
-              </g>
-            </svg>
+            <div class="rq-media">
+              <div class="media">
+                <video muted loop playsinline preload="none" poster="media/reliquary.jpg" aria-label="Reliquary gameplay: the hero fights waves of enemies in a 3D pixel-art arena" data-i18n-attr="aria-label:media.reliquary">
+                  <source src="media/reliquary.mp4" type="video/mp4" />
+                </video>
+              </div>
             </div>
           </article>
 
           <ul class="projects">
-            <li>
+            <li class="project card">
+              <div class="media">
+                <video muted loop playsinline preload="none" poster="media/boleto-reader.jpg" aria-label="Recording of the boleto reader in a mobile browser, reading a boleto and showing the decoded data" data-i18n-attr="aria-label:media.boleto">
+                  <source src="media/boleto-reader.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <h3>boleto-reader</h3>
+              <p data-i18n="projects.boletoBody">Reads and interprets Brazilian boletos in the browser, with no server: camera, photo or PDF.</p>
+              <p class="stack mono">TypeScript · BarcodeDetector → zxing-wasm → pure-JS ITF · Web Component + React</p>
+              <div class="links">
+                <a class="btn btn-primary" href="https://jonidefjan.github.io/boleto-reader/" data-i18n="projects.demo">Live demo</a>
+                <a class="btn" href="https://github.com/jonidefjan/boleto-reader">GitHub</a>
+              </div>
+            </li>
+            <li class="project card">
+              <div class="media">
+                <video muted loop playsinline preload="none" poster="media/task-manager.jpg" aria-label="Screen recording of the task manager app in use" data-i18n-attr="aria-label:media.task">
+                  <source src="media/task-manager.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <h3>Task Manager &amp; Weather App</h3>
+              <p data-i18n="projects.reposBody">Task manager in React 19 and TypeScript with atomic design and 60 tests, plus a small weather app in JavaScript.</p>
+              <div class="links">
+                <a class="btn" href="https://github.com/jonidefjan/Task-Manager">Task Manager · GitHub</a>
+                <a class="btn" href="https://github.com/jonidefjan/weather-app">Weather App · GitHub</a>
+              </div>
+            </li>
+            <li class="project card">
               <h3 data-i18n="projects.epidemic">Epidemic strategy game</h3>
               <p data-i18n="projects.epidemicBody">A competitive board game in the style of Risk, where each player chases their own missions.</p>
-              <span class="status mono" data-i18n="projects.prototype">Prototype, unpublished</span>
+              <span class="badge" data-i18n="projects.prototype">Prototype, unpublished</span>
             </li>
-            <li>
+            <li class="project card">
               <h3 data-i18n="projects.pandemic">Cooperative pandemic game</h3>
               <p data-i18n="projects.pandemicBody">A cooperative board game: players, as countries, race to a cure before the disease deck wins.</p>
-              <span class="status mono" data-i18n="projects.prototype">Prototype, unpublished</span>
+              <span class="badge" data-i18n="projects.prototype">Prototype, unpublished</span>
             </li>
-            <li>
+            <li class="project card">
               <h3 data-i18n="projects.paintball">Paintball FPS</h3>
               <p data-i18n="projects.paintballBody">I directed development at Izzon Entertainment, in Unreal Engine, for the paintball crowd.</p>
-              <span class="status mono" data-i18n="projects.stopped">Stopped in early production</span>
+              <span class="badge" data-i18n="projects.stopped">Stopped in early production</span>
             </li>
-            <li>
+            <li class="project card">
               <h3 data-i18n="projects.lifeSim">Real-life simulator</h3>
               <p data-i18n="projects.lifeSimBody">The second project I directed at Izzon, also in Unreal Engine.</p>
-              <span class="status mono" data-i18n="projects.stoppedFunding">Stopped in early production, no funding</span>
-            </li>
-            <li>
-              <h3>Task Manager &amp; Weather App</h3>
-              <p data-i18n="projects.reposBody">React and TypeScript with REST API integration.</p>
-              <a class="status mono" href="https://github.com/jonidefjan">github.com/jonidefjan</a>
+              <span class="badge" data-i18n="projects.stoppedFunding">Stopped in early production, no funding</span>
             </li>
           </ul>
         </div>
       </section>
-      -->
 
       <section id="experience" class="section wrap" aria-labelledby="experience-title">
         <div class="section-head">
@@ -1214,12 +1374,13 @@
             Fourteen years across design, front-end and full stack, in
             e-commerce, banking, fintech and games.
           </p>
+          <div class="card jobs-card">
           <table class="jobs">
             <tbody>
               <tr>
                 <td class="period mono" data-i18n="exp.wescore.period">Jul 2024 – now</td>
-                <td class="where"><strong>Wescore</strong><span data-i18n="exp.wescore.role">Full Stack Developer · São Paulo</span></td>
-                <td data-i18n="exp.wescore.summary">White-label storefront, back offices, an 88,000-product catalog, performance work, a passed pentest and continuous deployment.</td>
+                <td class="where"><strong>WeScore</strong><span data-i18n="exp.wescore.role">Front-end Developer, full stack scope · São Paulo</span></td>
+                <td data-i18n="exp.wescore.summary">Main author of the participant portal (67 of 78 screens) and the React Native app (93% of the code); NestJS APIs and back-office screens, including batch Pix.</td>
               </tr>
               <tr>
                 <td class="period mono" data-i18n="exp.finantech.period">Mar 2023 – May 2024</td>
@@ -1229,7 +1390,7 @@
               <tr>
                 <td class="period mono" data-i18n="exp.dreamshaper.period">Jun 2022 – Feb 2023</td>
                 <td class="where"><strong>DreamShaper</strong><span data-i18n="exp.dreamshaper.role">Full Stack Developer · São Paulo</span></td>
-                <td data-i18n="exp.dreamshaper.summary">Led the migration from AngularJS to Vue.js 3 on an intellectual property platform.</td>
+                <td data-i18n="exp.dreamshaper.summary">Worked on the migration from AngularJS to Vue.js 3 on an intellectual property platform.</td>
               </tr>
               <tr>
                 <td class="period mono" data-i18n="exp.act.period">Oct 2021 – Jul 2022</td>
@@ -1258,6 +1419,7 @@
               </tr>
             </tbody>
           </table>
+          </div>
         </div>
       </section>
 
@@ -1351,13 +1513,13 @@
       };
 
       window.LOCALES["pt-BR"] = {
-        "meta.title": "Jonatas Mattos · Desenvolvedor Full Stack Sênior",
+        "meta.title": "Jonatas Mattos · Desenvolvedor Front-end Sênior, escopo full stack",
         "meta.description":
-          "Jonatas Mattos, desenvolvedor full stack sênior em São Paulo. React, Next.js, TypeScript e Node.js, com foco em performance web e segurança. Formação em game design.",
+          "Jonatas Mattos, desenvolvedor front-end sênior com escopo full stack, em São Paulo. React, Next.js, TypeScript e React Native, com NestJS no back-end. Formação em game design.",
         "meta.ogDescription":
-          "React, Next.js, TypeScript e Node.js há mais de 10 anos, com formação em game design. Casos de performance, segurança e escala.",
+          "Front-end em React, Next.js e TypeScript há mais de 10 anos, hoje também React Native, com formação em game design. Casos de mobile, segurança e escala.",
         "meta.twitterDescription":
-          "React, Next.js, TypeScript e Node.js há mais de 10 anos, com formação em game design.",
+          "Front-end em React, Next.js e TypeScript há mais de 10 anos, com formação em game design.",
         "meta.ogLocale": "pt_BR",
         "meta.ogLocaleAlt": "en_US",
 
@@ -1372,11 +1534,11 @@
         "theme.toDark": "Mudar para o modo escuro",
         "theme.toLight": "Mudar para o modo claro",
 
-        "hero.kicker": "Desenvolvedor full stack sênior · São Paulo",
+        "hero.kicker": "Desenvolvedor front-end sênior, escopo full stack · São Paulo",
         "hero.lede":
-          "Faço front-end em React, Next.js e TypeScript há mais de dez anos, e back-end em Node.js e NestJS quando o produto pede. Venho do game design, e isso aparece no cuidado com interação, resposta e desempenho.",
+          "Faço front-end em React, Next.js e TypeScript há mais de dez anos e, hoje, também um app mobile em React Native, com NestJS no back-end quando o produto pede. Venho do game design, e isso aparece no cuidado com interação, resposta e detalhe.",
         "facts.nowLabel": "Agora",
-        "facts.now": "Full stack na Wescore, desde julho de 2024",
+        "facts.now": "Front-end na WeScore desde julho de 2024",
         "facts.openLabel": "Aberto a",
         "facts.open": "Vagas full stack ou front-end sênior, remotas ou híbridas em SP",
         "facts.eduLabel": "Formação",
@@ -1385,53 +1547,49 @@
 
         "work.title": "Trabalho selecionado",
         "work.intro":
-          "Casos da Wescore, plataforma de e-commerce e benefícios corporativos. O código é do cliente, então conto o problema, o que mudei e o resultado.",
+          "Casos da WeScore, plataforma corporativa de incentivos e recompensas. O código é do cliente, então conto o problema, o que fiz e o resultado.",
 
-        "case1.figure": "7,6 s",
-        "case1.figureLabel": "p95 das imagens",
-        "case1.title": "Imagens lentas no storefront",
+        "case1.figureLabel": "decodificadores em sequência",
+        "case1.title": "Leitor de boleto no navegador do celular",
         "case1.body":
-          "Cada sessão carregava cerca de 110 imagens, e o trace do Chrome DevTools registrava 290 recursos por carregamento. No p95, as imagens levavam 7,6 s. Medi, isolei o gargalo e corrigi com lazy loading, Next.js Image, cache, compressão e CDN na Azure, sem mexer na arquitetura de dados.",
-        "case1.result": "Cerca de 40% menos dados trafegados por sessão.",
+          "Pagar um boleto pelo celular significava digitar 47 dígitos à mão. Criei um leitor que roda no navegador do celular e pega o código pela câmera, por uma foto ou por um PDF. Ele tenta três decodificadores em sequência, cada um assumindo onde o anterior falha, e confere todo resultado com as regras da FEBRABAN antes de mostrá-lo.",
+        "case1.result": "Boleto lido em segundos, sem servidor e sem digitar.",
 
-        "case2.figure": "88 mil",
-        "case2.figureLabel": "produtos no catálogo",
-        "case2.title": "Um catálogo, vários fornecedores",
+        "case2.figureLabel": "do código do app",
+        "case2.title": "Sessão biométrica no app em React Native",
         "case2.body":
-          "Integrei mais de 88.000 produtos vindos de APIs de fornecedores diferentes entre si, como Casas Bahia, Extra e Ponto Frio. Cada loja white-label consome esse catálogo em tempo real.",
+          "O app precisava manter a pessoa logada sem deixar um token utilizável no aparelho. Prendi o token da sessão à biometria, guardado no Keystore do Android e no Keychain do iOS, então lê-lo exige a digital ou o rosto do usuário. O fluxo é coberto por 47 testes que rodam no CI.",
+        "case2.result":
+          "Uma sessão que fica no aparelho e só abre com a biometria do usuário.",
 
-        "case3.figureLabel": "camadas de segurança",
-        "case3.title": "Aprovado em pentest externo",
+        "case3.figureLabel": "telas em ~7 semanas",
+        "case3.title": "Um portal, várias campanhas",
         "case3.body":
-          "A plataforma passou por um pentest externo com as camadas de proteção que implementei.",
-        "case3.transport": "Transporte",
-        "case3.transport1": "HTTPS/TLS em todos os ambientes",
-        "case3.transport2": "CSP, HSTS e demais headers",
-        "case3.transport3": "CORS restrito por ambiente",
-        "case3.session": "Sessão",
-        "case3.session1": "JWT com refresh token rotation",
-        "case3.session3": "MFA por e-mail",
-        "case3.app": "Aplicação",
-        "case3.app1": "RBAC por perfil",
-        "case3.app2": "Proteção contra CSRF e XSS",
-        "case3.app3": "Validação com Zod e rate limiting",
+          "Cada campanha de incentivo tem regras e visual próprios, mas todas usam um único portal do participante. Fiz 26 telas em cerca de sete semanas e, das 78 telas do portal hoje, escrevi 67. Esta é a minha parte do código em cada aplicação hoje:",
+        "case3.share1": "App mobile (React Native)",
+        "case3.share2": "Portal do participante",
+        "case3.share3": "Portal do gestor",
 
-        "case4.figureLabel": "do storefront",
-        "case4.title": "Uma base, três aplicações",
+        "case4.figureLabel": "em operações sensíveis",
+        "case4.title": "Segurança e prevenção a fraude",
         "case4.body":
-          "O mesmo código atende três sistemas white-label. Esta é a minha parte em cada um:",
-        "case4.share1": "Storefront, com carrinho e checkout",
-        "case4.share2": "BackOffice de cada cliente",
-        "case4.share3": "BackOffice central",
+          "As contas guardam dados pessoais e recompensas, então reforcei a plataforma em camadas: autenticação multifator em operações sensíveis, Content Security Policy com nonce, Subresource Integrity em scripts de terceiros e um alerta que avisa o usuário quando seus dados pessoais mudam de forma suspeita.",
+        "case4.result": "Menos portas de entrada e um sinal claro quando algo parece errado.",
 
         "projects.title": "Projetos",
         "rq.label": "Jogo autoral · em desenvolvimento, jogável",
         "rq.body":
-          "Auto-battler roguelite para o navegador. O herói luta sozinho contra ondas cada vez mais fortes; você escolhe armas, armaduras e relíquias e vê as combinações funcionarem, ou quebrarem, no meio do combate.",
-        "rq.stack": "JavaScript puro · Canvas 2D · Web Audio · sem bibliotecas",
+          "Auto-battler roguelite para o navegador, em 3D com cara de pixel art. O herói luta sozinho contra ondas cada vez mais fortes; você escolhe armas, armaduras e relíquias e vê as combinações funcionarem, ou quebrarem, no meio do combate.",
+        "rq.stack": "JavaScript puro · Three.js (WebGL) · Web Audio · sem build · 474 testes",
         "rq.play": "Jogar no navegador",
-        "rq.sceneLabel":
-          "Cenário do Reliquary: ruínas, tochas e lua sobre o campo de batalha",
+        "media.reliquary":
+          "Gameplay do Reliquary: o herói enfrenta ondas de inimigos numa arena 3D com visual de pixel art",
+        "media.boleto":
+          "Gravação do leitor de boleto no navegador do celular, lendo um boleto e mostrando os dados decodificados",
+        "media.task": "Gravação de tela do gerenciador de tarefas em uso",
+        "projects.boletoBody":
+          "Lê e interpreta boletos brasileiros no navegador, sem servidor: câmera, foto ou PDF.",
+        "projects.demo": "Demo ao vivo",
         "projects.epidemic": "Jogo de estratégia sobre epidemias",
         "projects.epidemicBody":
           "Tabuleiro competitivo no estilo War, em que cada jogador corre atrás das próprias missões.",
@@ -1446,15 +1604,16 @@
         "projects.lifeSim": "Simulador de vida real",
         "projects.lifeSimBody": "Segundo projeto que dirigi na Izzon, também em Unreal Engine.",
         "projects.stoppedFunding": "Parou na produção inicial, sem investimento",
-        "projects.reposBody": "React e TypeScript com integração a APIs REST.",
+        "projects.reposBody":
+          "Gerenciador de tarefas em React 19 e TypeScript, com atomic design e 60 testes, mais um pequeno app de clima em JavaScript.",
 
         "exp.title": "Experiência",
         "exp.intro":
           "Catorze anos entre design, front-end e full stack, passando por e-commerce, banco, fintech e jogos.",
         "exp.wescore.period": "jul 2024 – hoje",
-        "exp.wescore.role": "Desenvolvedor Full Stack · São Paulo",
+        "exp.wescore.role": "Desenvolvedor Front-end, escopo full stack · São Paulo",
         "exp.wescore.summary":
-          "Storefront white-label, BackOffices, catálogo de 88 mil produtos, performance, pentest aprovado e deploy contínuo.",
+          "Principal autor do portal do participante (67 de 78 telas) e do app em React Native (93% do código); APIs em NestJS e telas de back-office, incluindo Pix em lote.",
         "exp.finantech.period": "mar 2023 – mai 2024",
         "exp.finantech.role": "Engenheiro de Software · remoto, Portugal",
         "exp.finantech.summary":
@@ -1462,7 +1621,7 @@
         "exp.dreamshaper.period": "jun 2022 – fev 2023",
         "exp.dreamshaper.role": "Desenvolvedor Full Stack · São Paulo",
         "exp.dreamshaper.summary":
-          "Liderei a migração de AngularJS para Vue.js 3 numa plataforma de propriedade intelectual.",
+          "Atuei na migração de AngularJS para Vue.js 3 numa plataforma de propriedade intelectual.",
         "exp.act.period": "out 2021 – jul 2022",
         "exp.act.role": "Desenvolvedor Angular · Banco Safra",
         "exp.act.summary": "Modernização de uma aplicação bancária de alta criticidade.",
@@ -1626,16 +1785,15 @@
         });
 
         // ─── Tema ───
-        // Sem escolha salva, o tema segue o sistema (via CSS) e o data-theme fica vazio
+        // O padrão é sempre o escuro (o script do <head> já aplicou); o claro só vem de escolha salva
         const themeButton = document.querySelector(".theme-toggle");
-        const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
 
         function effectiveTheme() {
-          return root.dataset.theme || (systemDark.matches ? "dark" : "light");
+          return root.dataset.theme === "light" ? "light" : "dark";
         }
 
         // Cor da barra do navegador no celular, igual ao fundo do tema ativo
-        const THEME_COLORS = { light: "#f3f0e8", dark: "#121110" };
+        const THEME_COLORS = { light: "#f6f6f7", dark: "#040506" };
 
         function updateThemeButton() {
           const theme = effectiveTheme();
@@ -1658,7 +1816,28 @@
           });
         }
 
-        systemDark.addEventListener("change", updateThemeButton);
+        // ─── Vídeos ───
+        // Tocam só enquanto aparecem na tela; com movimento reduzido ou sem JS, fica o pôster
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const videos = document.querySelectorAll(".media video");
+        if ("IntersectionObserver" in window && videos.length) {
+          const watcher = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                const video = entry.target;
+                if (entry.isIntersecting && !reduceMotion.matches) {
+                  const started = video.play();
+                  // Promessa rejeitada (arquivo ausente, autoplay barrado): fica o pôster
+                  if (started && started.catch) started.catch(() => {});
+                } else {
+                  video.pause();
+                }
+              });
+            },
+            { threshold: 0.25 },
+          );
+          videos.forEach((video) => watcher.observe(video));
+        }
 
         // ─── Início ───
         // Prioridade: ?lang= na URL, depois a escolha salva, depois inglês
