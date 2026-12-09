@@ -101,9 +101,9 @@
         /* Sombra de "tecla": brilho no topo, anel fino e sombra interna embaixo */
         --key: rgba(255, 255, 255, 0.05) 0 1px 0 0 inset, rgba(255, 255, 255, 0.2) 0 0 0 1px,
           rgba(0, 0, 0, 0.2) 0 -1px 0 0 inset;
-        --glow-1: rgba(232, 201, 106, 0.2);
-        --glow-2: rgba(20, 60, 163, 0.5);
-        --glow-3: rgba(2, 25, 59, 0.9);
+        --glow-1: rgba(232, 201, 106, 0.13);
+        --glow-2: rgba(20, 60, 163, 0.3);
+        --glow-3: rgba(2, 25, 59, 0.7);
         --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
         --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
         --header-h: 72px;
@@ -131,9 +131,9 @@
         --nav-bg: rgba(246, 246, 247, 0.72);
         --key: rgba(255, 255, 255, 0.9) 0 1px 0 0 inset, rgba(11, 12, 14, 0.12) 0 0 0 1px,
           rgba(11, 12, 14, 0.05) 0 -1px 0 0 inset;
-        --glow-1: rgba(190, 150, 40, 0.16);
-        --glow-2: rgba(20, 60, 163, 0.14);
-        --glow-3: rgba(2, 25, 59, 0.08);
+        --glow-1: rgba(190, 150, 40, 0.1);
+        --glow-2: rgba(20, 60, 163, 0.09);
+        --glow-3: rgba(2, 25, 59, 0.05);
         color-scheme: light;
         -webkit-font-smoothing: auto;
         -moz-osx-font-smoothing: auto;
@@ -432,7 +432,52 @@
         display: block;
       }
 
-      /* ── Abertura: primeira tela inteira, com brilho desfocado ── */
+      /* ── Fundo com paralaxe: três camadas de manchas, fixas atrás de tudo ── */
+      /* Só o transform anima (JS); o gradiente já tem borda suave, sem blur */
+      .bg {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .bg-layer {
+        position: absolute;
+        left: -40px;
+        right: -40px;
+        top: -40px;
+        height: 200vh;
+        will-change: transform;
+      }
+
+      /* Longe: azul profundo, o que menos se mexe */
+      .bg-far {
+        background: radial-gradient(circle 640px at 80% 4%, var(--glow-3), transparent),
+          radial-gradient(circle 640px at 10% 28%, var(--glow-3), transparent),
+          radial-gradient(circle 640px at 90% 50%, var(--glow-3), transparent),
+          radial-gradient(circle 640px at 15% 72%, var(--glow-3), transparent),
+          radial-gradient(circle 640px at 85% 94%, var(--glow-3), transparent);
+      }
+
+      /* Meio: azul cobalto */
+      .bg-mid {
+        background: radial-gradient(circle 440px at 20% 14%, var(--glow-2), transparent),
+          radial-gradient(circle 400px at 85% 36%, var(--glow-2), transparent),
+          radial-gradient(circle 420px at 12% 58%, var(--glow-2), transparent),
+          radial-gradient(circle 440px at 80% 80%, var(--glow-2), transparent),
+          radial-gradient(circle 380px at 30% 98%, var(--glow-2), transparent);
+      }
+
+      /* Perto: dourado do acento, o que mais se mexe */
+      .bg-near {
+        background: radial-gradient(circle 300px at 78% 10%, var(--glow-1), transparent),
+          radial-gradient(circle 260px at 12% 40%, var(--glow-1), transparent),
+          radial-gradient(circle 280px at 88% 62%, var(--glow-1), transparent),
+          radial-gradient(circle 260px at 20% 86%, var(--glow-1), transparent);
+      }
+
+      /* ── Abertura: primeira tela inteira ── */
       .hero {
         position: relative;
         display: flex;
@@ -442,19 +487,6 @@
         min-height: 100svh;
         padding-top: calc(var(--header-h) + 48px);
         padding-bottom: 48px;
-        overflow: hidden;
-      }
-
-      .hero-glow {
-        position: absolute;
-        inset: 0;
-        z-index: 0;
-        pointer-events: none;
-        filter: blur(64px);
-        background: radial-gradient(40% 50% at 78% 28%, var(--glow-1), transparent 70%),
-          radial-gradient(50% 60% at 90% 70%, var(--glow-2), transparent 70%),
-          radial-gradient(60% 70% at 55% 100%, var(--glow-3), transparent 70%),
-          radial-gradient(35% 45% at 20% 0%, var(--glow-2), transparent 70%);
       }
 
       .hero-inner {
@@ -1124,6 +1156,11 @@
     <script defer src="/_vercel/insights/script.js"></script>
   </head>
   <body>
+    <div class="bg" aria-hidden="true">
+      <div class="bg-layer bg-far" data-speed="0.04" data-tilt="6"></div>
+      <div class="bg-layer bg-mid" data-speed="0.1" data-tilt="11"></div>
+      <div class="bg-layer bg-near" data-speed="0.18" data-tilt="16"></div>
+    </div>
     <a class="skip" href="#content" data-i18n="skip">Skip to content</a>
 
     <header class="site-header">
@@ -1158,7 +1195,6 @@
 
     <main id="content">
       <section class="hero" aria-labelledby="name">
-        <div class="hero-glow" aria-hidden="true"></div>
         <div class="wrap hero-inner">
           <p class="kicker mono" data-i18n="hero.kicker">Senior front-end developer, full stack scope · São Paulo, Brazil</p>
           <h1 id="name">Jonatas Mattos</h1>
@@ -1814,6 +1850,81 @@
             writeStore("theme", next);
             updateThemeButton();
           });
+        }
+
+        // ─── Fundo com paralaxe ───
+        // Rolagem e mouse movem cada camada em transform; um único rAF, que só roda
+        // enquanto algo muda. Com movimento reduzido o fundo fica parado.
+        const bgLayers = Array.from(document.querySelectorAll(".bg-layer")).map((el) => ({
+          el,
+          speed: parseFloat(el.dataset.speed),
+          tilt: parseFloat(el.dataset.tilt),
+        }));
+        const fineMouse = window.matchMedia("(pointer: fine)");
+        const motionOff = window.matchMedia("(prefers-reduced-motion: reduce)");
+        let bgFrame = 0;
+        let mouseX = 0; // alvo e valor suavizado, de -1 a 1 em relação ao centro
+        let mouseY = 0;
+        let smoothX = 0;
+        let smoothY = 0;
+
+        // A camada precisa cobrir a tela durante todo o deslocamento
+        function sizeBg() {
+          const view = window.innerHeight;
+          const max = Math.max(0, document.documentElement.scrollHeight - view);
+          bgLayers.forEach((l) => {
+            l.el.style.height = Math.round(view + max * l.speed + 80) + "px";
+          });
+        }
+
+        function paintBg() {
+          bgFrame = 0;
+          if (motionOff.matches) {
+            bgLayers.forEach((l) => (l.el.style.transform = ""));
+            return;
+          }
+          smoothX += (mouseX - smoothX) * 0.08;
+          smoothY += (mouseY - smoothY) * 0.08;
+          bgLayers.forEach((l) => {
+            const x = smoothX * l.tilt;
+            const y = smoothY * l.tilt - window.scrollY * l.speed;
+            l.el.style.transform = "translate3d(" + x.toFixed(2) + "px," + y.toFixed(2) + "px,0)";
+          });
+          // Continua só enquanto o mouse ainda está alcançando o alvo
+          if (Math.abs(mouseX - smoothX) > 0.001 || Math.abs(mouseY - smoothY) > 0.001) askBg();
+        }
+
+        function askBg() {
+          if (!bgFrame) bgFrame = requestAnimationFrame(paintBg);
+        }
+
+        if (bgLayers.length) {
+          window.addEventListener("scroll", askBg, { passive: true });
+          window.addEventListener(
+            "resize",
+            () => {
+              sizeBg();
+              askBg();
+            },
+            { passive: true },
+          );
+          window.addEventListener("load", () => {
+            sizeBg();
+            askBg();
+          });
+          window.addEventListener(
+            "mousemove",
+            (e) => {
+              if (!fineMouse.matches || motionOff.matches) return;
+              mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+              mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+              askBg();
+            },
+            { passive: true },
+          );
+          motionOff.addEventListener("change", askBg);
+          sizeBg();
+          askBg();
         }
 
         // ─── Vídeos ───
