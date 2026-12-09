@@ -5,7 +5,16 @@ Reescrito depois de cada merge de fase na `main`. Última atualização: 2026-11
 ## O que é
 O repositório `jonidefjan/legendary-fiesta` (público) tem duas partes:
 - **Portfólio** (`index.html`): o site jm77os.com.br. O usuário **não** é dono de jonatas.dev.
-  - Tem i18n EN (padrão) e pt-BR, com a chave `lang` no localStorage, e tema claro/escuro.
+  - Tem i18n EN (padrão) e pt-BR, com a chave `lang` no localStorage. O inglês vem do HTML e o pt-BR do objeto `LOCALES`.
+  - **Visual (PRs #29 e #30):** inspirado no design system do Raycast, com acento dourado `#e8c96a` (claro: `#7a5d10`), Inter e Geist Mono. O escuro é sempre o padrão, e o botão troca para o claro, salvo em `localStorage("theme")`.
+  - **Fundo:** `.bg` fixo com 3 camadas. A `.bg-layer` externa faz a paralaxe (rolagem e mouse), e a `.bg-drift` interna flutua em CSS. Tudo para com `prefers-reduced-motion`.
+  - **Conteúdo:**
+    - Cargo: "Senior front-end developer, full stack scope". Grafia da empresa: "WeScore".
+    - Os 4 cases da WeScore não citam nomes internos.
+    - A seção Projects tem Reliquary, boleto-reader, Task Manager & Weather App, os jogos de tabuleiro e os projetos da Izzon.
+  - **Vídeos:** em `media/`, com `reliquary.mp4`, `boleto-reader.mp4` e `task-manager.mp4` e pôsteres `.jpg`. Tocam sem som só quando visíveis.
+    - Foram gravados num Edge sem janela, pelo CDP, com WebCodecs (H.264 por software) e um montador de MP4 próprio. O MediaRecorder gera MP4 com duração errada, e o codificador de hardware trava sem janela.
+    - Os scripts ficaram só na pasta temporária da sessão.
 - **Reliquary** (`game/`): auto-battler em JS puro, sem build.
   - 3D pixel art com Three.js 0.170, vendorizado em `game/vendor/three`.
   - Testes: `npm test` na raiz (**474** passando).
