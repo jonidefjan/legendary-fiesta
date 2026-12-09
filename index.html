@@ -451,6 +451,69 @@
         will-change: transform;
       }
 
+      /*
+        A camada externa leva a paralaxe (JS, transform); a interna (.bg-drift) flutua
+        sozinha em CSS, só com transform e opacity, para as duas não brigarem.
+      */
+      .bg-drift {
+        position: absolute;
+        inset: 0;
+        will-change: transform, opacity;
+        animation-timing-function: ease-in-out;
+        animation-iteration-count: infinite;
+        animation-direction: alternate;
+      }
+
+      .bg-far {
+        animation-name: drift-far;
+        animation-duration: 38s;
+      }
+
+      .bg-mid {
+        animation-name: drift-mid;
+        animation-duration: 29s;
+        animation-delay: -11s;
+      }
+
+      .bg-near {
+        animation-name: drift-near;
+        animation-duration: 23s;
+        animation-delay: -17s;
+      }
+
+      @keyframes drift-far {
+        from {
+          transform: translate3d(-3%, 1%, 0) scale(1);
+          opacity: 0.8;
+        }
+        to {
+          transform: translate3d(3%, -2%, 0) scale(1.06);
+          opacity: 1;
+        }
+      }
+
+      @keyframes drift-mid {
+        from {
+          transform: translate3d(4%, -1.5%, 0) scale(1.07);
+          opacity: 1;
+        }
+        to {
+          transform: translate3d(-4%, 2%, 0) scale(1);
+          opacity: 0.75;
+        }
+      }
+
+      @keyframes drift-near {
+        from {
+          transform: translate3d(-2%, -2%, 0) scale(1);
+          opacity: 0.7;
+        }
+        to {
+          transform: translate3d(3%, 2.5%, 0) scale(1.08);
+          opacity: 1;
+        }
+      }
+
       /* Longe: azul profundo, o que menos se mexe */
       .bg-far {
         background: radial-gradient(circle 640px at 80% 4%, var(--glow-3), transparent),
@@ -1084,6 +1147,11 @@
         a {
           transition: none;
         }
+
+        .bg-drift {
+          animation: none;
+          will-change: auto;
+        }
       }
     </style>
 
@@ -1157,9 +1225,9 @@
   </head>
   <body>
     <div class="bg" aria-hidden="true">
-      <div class="bg-layer bg-far" data-speed="0.04" data-tilt="6"></div>
-      <div class="bg-layer bg-mid" data-speed="0.1" data-tilt="11"></div>
-      <div class="bg-layer bg-near" data-speed="0.18" data-tilt="16"></div>
+      <div class="bg-layer" data-speed="0.04" data-tilt="6"><div class="bg-drift bg-far"></div></div>
+      <div class="bg-layer" data-speed="0.1" data-tilt="11"><div class="bg-drift bg-mid"></div></div>
+      <div class="bg-layer" data-speed="0.18" data-tilt="16"><div class="bg-drift bg-near"></div></div>
     </div>
     <a class="skip" href="#content" data-i18n="skip">Skip to content</a>
 
