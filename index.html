@@ -69,6 +69,14 @@
         savedTheme = localStorage.getItem("theme");
       } catch (e) {}
       document.documentElement.dataset.theme = savedTheme === "light" ? "light" : "dark";
+      // Entradas ao rolar: o CSS só esconde o estado inicial com esta classe (sem JS, tudo aparece).
+      // Se o script de animações não rodar, a classe sai depois de 4 s e o conteúdo fica visível.
+      if ("IntersectionObserver" in window) {
+        document.documentElement.classList.add("js-anim");
+        setTimeout(function () {
+          if (!window.__animReady) document.documentElement.classList.remove("js-anim");
+        }, 4000);
+      }
     </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -115,6 +123,8 @@
         --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
         --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
         --header-h: 72px;
+        --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+        --fx-glow: rgba(242, 140, 40, 0.09);
         color-scheme: dark;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
@@ -141,6 +151,7 @@
         --key: rgba(255, 255, 255, 0.9) 0 1px 0 0 inset, rgba(11, 12, 14, 0.12) 0 0 0 1px,
           rgba(11, 12, 14, 0.05) 0 -1px 0 0 inset;
         --glow-1: rgba(210, 110, 20, 0.1);
+        --fx-glow: rgba(168, 74, 6, 0.07);
         --glow-2: rgba(20, 60, 163, 0.09);
         --glow-3: rgba(2, 25, 59, 0.05);
         color-scheme: light;
@@ -851,6 +862,11 @@
         stroke: none;
       }
 
+      .diagram .flow,
+      .diagram .d-ring {
+        display: none;
+      }
+
       .diagram text {
         fill: var(--fg);
         font: 500 11px var(--mono);
@@ -900,6 +916,9 @@
 
       .share-bar span {
         display: block;
+        width: 100%;
+        transform: scaleX(var(--w, 1));
+        transform-origin: left center;
         height: 100%;
         border-radius: 3px;
         background: var(--accent);
@@ -1439,6 +1458,222 @@
         }
       }
 
+      /*
+        Animações: elegantes e curtas (300 a 600 ms), com a mesma curva suave.
+        Tudo fica dentro de prefers-reduced-motion: no-preference, então com movimento
+        reduzido (inclusive se a preferência mudar com a página aberta) o conteúdo
+        aparece no estado final. Só transform, opacity e traços de SVG animam.
+      */
+      @media (prefers-reduced-motion: no-preference) {
+        /* Entrada ao rolar: o estado escondido só existe com a classe .js-anim (marcada por JS) */
+        .js-anim .rv {
+          opacity: 0;
+          transform: translate3d(0, 14px, 0);
+          transition: opacity 0.5s var(--ease) var(--d, 0ms), transform 0.55s var(--ease) var(--d, 0ms);
+        }
+
+        .js-anim .rv.in {
+          opacity: 1;
+          transform: none;
+        }
+
+        /* Barras do case 3 enchem da esquerda para a direita */
+        .js-anim .bars .share-bar span {
+          transform: scaleX(0);
+        }
+
+        .js-anim .bars.in .share-bar span {
+          transform: scaleX(var(--w, 1));
+          transition: transform 0.8s var(--ease);
+        }
+
+        .js-anim .bars.in .share:nth-child(2) .share-bar span {
+          transition-delay: 0.08s;
+        }
+
+        .js-anim .bars.in .share:nth-child(3) .share-bar span {
+          transition-delay: 0.16s;
+        }
+
+        /* Hero: entra em sequência ao carregar, o bento logo depois */
+        @keyframes rise {
+          from {
+            opacity: 0;
+            transform: translate3d(0, 16px, 0);
+          }
+          to {
+            opacity: 1;
+            transform: none;
+          }
+        }
+
+        /* backwards: depois da entrada o elemento volta ao normal e o tilt pode agir */
+        .hero-copy > *,
+        .bento > * {
+          animation: rise 0.6s var(--ease) backwards;
+        }
+
+        .hero-copy > :nth-child(1) { animation-delay: 0.05s; }
+        .hero-copy > :nth-child(2) { animation-delay: 0.13s; }
+        .hero-copy > :nth-child(3) { animation-delay: 0.21s; }
+        .hero-copy > :nth-child(4) { animation-delay: 0.29s; }
+        .hero-copy > :nth-child(5) { animation-delay: 0.37s; }
+        .hero-copy > :nth-child(6) { animation-delay: 0.45s; }
+        .bento > :nth-child(1) { animation-delay: 0.5s; }
+        .bento > :nth-child(2) { animation-delay: 0.58s; }
+        .bento > :nth-child(3) { animation-delay: 0.66s; }
+        .bento > :nth-child(4) { animation-delay: 0.74s; }
+
+        /* Ponto verde: um anel que se expande e some a cada 2,6 s */
+        .dot-live {
+          position: relative;
+        }
+
+        .dot-live::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          border-radius: 50%;
+          background: #3ddc84;
+          animation: ping 2.6s ease-out infinite;
+        }
+
+        @keyframes ping {
+          0% {
+            transform: scale(1);
+            opacity: 0.55;
+          }
+          70%,
+          100% {
+            transform: scale(2.8);
+            opacity: 0;
+          }
+        }
+
+        /* Botões: elevação leve no hover e "press" no clique */
+        .btn,
+        .rq-play,
+        .nav-game {
+          transition: transform 0.2s var(--ease), color 0.15s, background-color 0.2s;
+        }
+
+        .btn:active,
+        .rq-play:active,
+        .nav-game:active {
+          transform: scale(0.97);
+          transition-duration: 0.08s;
+        }
+
+        /* Diagramas vivos: pontos laranja percorrem as setas; param fora da tela (.live) */
+        .diagram .flow {
+          display: block;
+          fill: none;
+          stroke: var(--accent);
+          stroke-width: 3;
+          stroke-linecap: round;
+          stroke-dasharray: 0.1 12;
+          animation: flow 1.2s linear infinite paused;
+        }
+
+        .diagram .flow.dim {
+          stroke: currentColor;
+          opacity: 0.8;
+        }
+
+        .diagram .flow.f2 { animation-delay: 0.3s; }
+        .diagram .flow.f3 { animation-delay: 0.6s; }
+        .diagram .flow.f4 { animation-delay: 0.9s; }
+
+        @keyframes flow {
+          to {
+            stroke-dashoffset: -12.1;
+          }
+        }
+
+        .diagram .d-ring {
+          display: block;
+          fill: none;
+          stroke: var(--accent);
+          stroke-width: 1.5;
+          opacity: 0;
+          transform-box: fill-box;
+          transform-origin: center;
+          animation: ring 2.4s ease-out infinite paused;
+        }
+
+        @keyframes ring {
+          0% {
+            opacity: 0.6;
+            transform: scale(1);
+          }
+          100% {
+            opacity: 0;
+            transform: scale(1.12);
+          }
+        }
+
+        /* Case 4: as camadas pulsam de leve, de fora para dentro */
+        .diagram .d-ring.layer {
+          animation-name: layer;
+          animation-duration: 3.6s;
+          animation-timing-function: ease-in-out;
+        }
+
+        .diagram .d-ring.l2 { animation-delay: 0.45s; }
+        .diagram .d-ring.l3 { animation-delay: 0.9s; }
+        .diagram .d-ring.l4 { animation-delay: 1.35s; }
+
+        @keyframes layer {
+          0%,
+          100% {
+            opacity: 0;
+          }
+          35% {
+            opacity: 0.55;
+          }
+        }
+
+        .case-diagram.live .flow,
+        .case-diagram.live .d-ring {
+          animation-play-state: running;
+        }
+      }
+
+      /* Brilho que segue o cursor e inclinação curta nos cards (só com mouse) */
+      @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+        .fx {
+          position: relative;
+          transition: transform 0.4s var(--ease);
+        }
+
+        .fx::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          border-radius: inherit;
+          pointer-events: none;
+          opacity: 0;
+          transition: opacity 0.35s var(--ease);
+          background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), var(--fx-glow), transparent 65%);
+        }
+
+        .fx:hover::after {
+          opacity: 1;
+        }
+
+        .btn:hover,
+        .rq-play:hover,
+        .nav-game:hover {
+          transform: translateY(-1px);
+        }
+
+        .btn:active,
+        .rq-play:active,
+        .nav-game:active {
+          transform: scale(0.97);
+        }
+      }
+
       @media (prefers-reduced-motion: reduce) {
         html {
           scroll-behavior: auto;
@@ -1584,17 +1819,17 @@
 
           <div class="bento">
             <div class="metric">
-              <p class="metric-num">67/78</p>
+              <p class="metric-num"><span class="sr-only">67/78</span><span aria-hidden="true" data-count="67" data-suffix="/78">67/78</span></p>
               <p class="metric-label" data-i18n="metric.screens">screens authored</p>
               <p class="metric-sub" data-i18n="metric.screensSub">participant portal</p>
             </div>
             <div class="metric">
-              <p class="metric-num">93%</p>
+              <p class="metric-num"><span class="sr-only">93%</span><span aria-hidden="true" data-count="93" data-suffix="%">93%</span></p>
               <p class="metric-label" data-i18n="metric.code">of the mobile app's code</p>
               <p class="metric-sub">React Native</p>
             </div>
             <div class="metric">
-              <p class="metric-num">14</p>
+              <p class="metric-num"><span class="sr-only">14</span><span aria-hidden="true" data-count="14">14</span></p>
               <p class="metric-label" data-i18n="metric.years">years of experience</p>
               <p class="metric-sub" data-i18n="metric.yearsSub">design, front-end and full stack</p>
             </div>
@@ -1670,6 +1905,12 @@
                   <rect class="d-box " x="40" y="272" width="240" height="36" rx="8" /><text x="160" y="290" data-i18n="diag1.febraban">FEBRABAN validation</text>
                   <path class="d-line d-acc" d="M160 308 V344 M156 338 L160 344 L164 338" />
                   <rect class="d-box d-acc" x="40" y="344" width="240" height="36" rx="8" /><text class="d-acc-text" x="160" y="362" data-i18n="diag1.result">Boleto data</text>
+                <path class="flow f1" d="M52 32 V44 H160 V56 M160 32 V56 M268 32 V44 H160 V56" />
+                  <path class="flow dim f2" d="M160 92 V128" />
+                  <path class="flow dim f3" d="M160 164 V200" />
+                  <path class="flow f3" d="M280 74 H300 V290 H280 M280 146 H300 M280 218 H300" />
+                  <path class="flow f4" d="M160 308 V344" />
+                  <rect class="d-ring" x="40" y="344" width="240" height="36" rx="8" style="animation-delay: 1.2s" />
                 </svg>
               </div>
             </article>
@@ -1697,6 +1938,9 @@
                   <rect class="d-box " x="80" y="254" width="160" height="32" rx="16" />
                   <path class="d-line d-acc" d="M100 270 L105 275 L114 264" />
                   <text x="176" y="270" data-i18n="diag2.tests">47 tests in CI</text>
+                <path class="flow dim f1" d="M160 52 V92" />
+                  <path class="flow f3" d="M160 140 V180" />
+                  <rect class="d-ring" x="40" y="180" width="240" height="48" rx="8" style="animation-delay: 0.8s" />
                 </svg>
               </div>
             </article>
@@ -1714,17 +1958,17 @@
                 <div class="shares">
                   <div class="share">
                     <span data-i18n="case3.share1">Mobile app (React Native)</span>
-                    <span class="share-bar"><span style="width: 93%"></span></span>
+                    <span class="share-bar"><span style="--w: 0.93"></span></span>
                     <span class="share-pct mono">93%</span>
                   </div>
                   <div class="share">
                     <span data-i18n="case3.share2">Participant portal</span>
-                    <span class="share-bar"><span style="width: 48%"></span></span>
+                    <span class="share-bar"><span style="--w: 0.48"></span></span>
                     <span class="share-pct mono">48%</span>
                   </div>
                   <div class="share">
                     <span data-i18n="case3.share3">Manager portal</span>
-                    <span class="share-bar"><span style="width: 42%"></span></span>
+                    <span class="share-bar"><span style="--w: 0.42"></span></span>
                     <span class="share-pct mono">42%</span>
                   </div>
                 </div>
@@ -1755,6 +1999,10 @@
                   <rect class="d-box d-acc" x="49" y="114" width="222" height="108" rx="8" />
                   <circle class="d-acc-fill" cx="160" cy="146" r="4" />
                   <text class="d-acc-text" x="160" y="176" data-i18n="diag4.alert">Suspicious-change alert</text>
+                <rect class="d-ring layer l1" x="1" y="1" width="318" height="270" rx="16" />
+                  <rect class="d-ring layer l2" x="17" y="40" width="286" height="214" rx="12" />
+                  <rect class="d-ring layer l3" x="33" y="76" width="254" height="162" rx="10" />
+                  <rect class="d-ring layer l4" x="49" y="114" width="222" height="108" rx="8" />
                 </svg>
               </div>
             </article>
@@ -2531,6 +2779,172 @@
         const initialLang = fromUrl || normalizeLang(readStore("lang")) || DEFAULT_LANG;
         if (initialLang === DEFAULT_LANG) updateThemeButton();
         else applyLanguage(initialLang);
+      })();
+    </script>
+    <script>
+      // ═══════════════════════════════════════════
+      //  ANIMAÇÕES: entrada ao rolar, contadores, diagramas vivos e brilho nos cards
+      //  O CSS esconde o estado inicial só com .js-anim e sem movimento reduzido;
+      //  aqui só se marca o que já entrou. Script à parte: se falhar, nada fica escondido.
+      // ═══════════════════════════════════════════
+      (function () {
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const supportsIO = "IntersectionObserver" in window;
+        window.__animReady = true;
+        if (!supportsIO) {
+          document.documentElement.classList.remove("js-anim");
+          return;
+        }
+
+        // ─── Entrada ao rolar ───
+        // Um observer só; cada elemento entra uma vez. Irmãos que entram juntos vão em cascata.
+        const STEP = 60;
+        const SELECTORS = [
+          ".section-head",
+          ".section-intro",
+          ".case",
+          ".reliquary",
+          ".project",
+          ".jobs tr",
+          ".stack-card",
+          ".chips li",
+          ".subhead",
+          ".tools > div",
+          ".edu",
+          ".langs",
+          ".contact-row",
+          ".contact-links",
+        ];
+        const targets = Array.from(document.querySelectorAll(SELECTORS.join(",")));
+        targets.forEach((el) => el.classList.add("rv"));
+        const bars = Array.from(document.querySelectorAll(".shares"));
+        bars.forEach((el) => el.classList.add("bars"));
+
+        function settle(el, delay) {
+          // Depois de entrar, o elemento volta ao normal (o brilho e o tilt usam o transform)
+          setTimeout(() => {
+            el.classList.remove("rv", "in");
+            el.style.removeProperty("--d");
+          }, delay + 700);
+        }
+
+        const reveal = new IntersectionObserver(
+          (entries) => {
+            const visible = entries
+              .filter((e) => e.isIntersecting || e.boundingClientRect.top < 0)
+              .sort((a, b) =>
+                a.target.compareDocumentPosition(b.target) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1,
+              );
+            visible.forEach((entry, i) => {
+              const el = entry.target;
+              reveal.unobserve(el);
+              // Já passou da tela (salto por âncora): aparece sem esperar
+              const passed = !entry.isIntersecting;
+              const delay = passed ? 0 : Math.min(i, 8) * STEP;
+              if (el.classList.contains("rv")) {
+                el.style.setProperty("--d", delay + "ms");
+                settle(el, delay);
+              }
+              el.classList.add("in");
+            });
+          },
+          { rootMargin: "0px 0px -6% 0px", threshold: 0.08 },
+        );
+        targets.concat(bars).forEach((el) => reveal.observe(el));
+
+        // ─── Números do bento: contam do zero até o valor ───
+        // O valor final já está no HTML e num texto só para leitor de tela
+        const counters = Array.from(document.querySelectorAll("[data-count]"));
+        const DURATION = 900;
+
+        function setCount(el, value) {
+          el.textContent = value + (el.dataset.suffix || "");
+        }
+
+        function runCount(el, delay) {
+          const to = Number(el.dataset.count);
+          let start = 0;
+          function tick(now) {
+            if (reduce.matches) return setCount(el, to);
+            if (!start) start = now;
+            const p = Math.min(1, (now - start) / DURATION);
+            setCount(el, Math.round(to * (1 - Math.pow(1 - p, 3))));
+            if (p < 1) requestAnimationFrame(tick);
+          }
+          setTimeout(() => requestAnimationFrame(tick), delay);
+        }
+
+        if (!reduce.matches) {
+          counters.forEach((el) => setCount(el, 0));
+          const countWatch = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                countWatch.unobserve(entry.target);
+                const index = counters.indexOf(entry.target);
+                runCount(entry.target, 550 + index * 80);
+              });
+            },
+            { threshold: 0.2 },
+          );
+          counters.forEach((el) => countWatch.observe(el));
+          // Se a página abrir já rolada ou o observer falhar, o valor final aparece
+          setTimeout(() => counters.forEach((el) => setCount(el, Number(el.dataset.count))), 6000);
+        }
+
+        // ─── Diagramas: só animam enquanto aparecem na tela ───
+        const diagrams = document.querySelectorAll(".case-diagram");
+        const live = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => entry.target.classList.toggle("live", entry.isIntersecting));
+          },
+          { threshold: 0.1 },
+        );
+        diagrams.forEach((el) => live.observe(el));
+
+        // ─── Brilho que segue o cursor e inclinação curta nos cards ───
+        const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+        const MAX_TILT = 3.5;
+        const cards = Array.from(document.querySelectorAll(".metric, .hero-rq, .case, .project, .reliquary"));
+        let pending = null;
+        let frame = 0;
+
+        function paintCard() {
+          frame = 0;
+          if (!pending) return;
+          const { el, x, y } = pending;
+          pending = null;
+          const rect = el.getBoundingClientRect();
+          const px = x - rect.left;
+          const py = y - rect.top;
+          el.style.setProperty("--mx", px.toFixed(0) + "px");
+          el.style.setProperty("--my", py.toFixed(0) + "px");
+          if (el.dataset.tilt) {
+            const ry = (px / rect.width - 0.5) * 2 * MAX_TILT;
+            const rx = -(py / rect.height - 0.5) * 2 * MAX_TILT;
+            el.style.transform =
+              "perspective(900px) rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg)";
+          }
+        }
+
+        cards.forEach((el) => {
+          el.classList.add("fx");
+          // Cards com vídeo só ganham o brilho: inclinar distorceria a imagem
+          if (!el.querySelector("video")) el.dataset.tilt = "1";
+          el.addEventListener(
+            "pointermove",
+            (e) => {
+              if (!fine.matches || reduce.matches || e.pointerType === "touch") return;
+              pending = { el, x: e.clientX, y: e.clientY };
+              if (!frame) frame = requestAnimationFrame(paintCard);
+            },
+            { passive: true },
+          );
+          el.addEventListener("pointerleave", () => {
+            if (pending && pending.el === el) pending = null;
+            el.style.transform = "";
+          });
+        });
       })();
     </script>
   </body>
