@@ -101,14 +101,15 @@
         --fg-3: #6a6b6c;
         --btn-bg: #e6e6e6;
         --btn-fg: #454647;
-        --accent: #e8c96a;
-        --on-accent: #120f0a;
-        --selection: rgba(232, 201, 106, 0.3);
+        --accent: #f28c28;
+        --accent-hover: #f7a04d;
+        --on-accent: #140a02;
+        --selection: rgba(242, 140, 40, 0.3);
         --nav-bg: rgba(4, 5, 6, 0.6);
         /* Sombra de "tecla": brilho no topo, anel fino e sombra interna embaixo */
         --key: rgba(255, 255, 255, 0.05) 0 1px 0 0 inset, rgba(255, 255, 255, 0.2) 0 0 0 1px,
           rgba(0, 0, 0, 0.2) 0 -1px 0 0 inset;
-        --glow-1: rgba(232, 201, 106, 0.13);
+        --glow-1: rgba(242, 140, 40, 0.13);
         --glow-2: rgba(20, 60, 163, 0.3);
         --glow-3: rgba(2, 25, 59, 0.7);
         --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -132,13 +133,14 @@
         --fg-3: #75767b;
         --btn-bg: #0b0c0e;
         --btn-fg: #f6f6f7;
-        --accent: #7a5d10;
+        --accent: #a84a06;
+        --accent-hover: #8a3c04;
         --on-accent: #ffffff;
-        --selection: rgba(122, 93, 16, 0.25);
+        --selection: rgba(168, 74, 6, 0.25);
         --nav-bg: rgba(246, 246, 247, 0.72);
         --key: rgba(255, 255, 255, 0.9) 0 1px 0 0 inset, rgba(11, 12, 14, 0.12) 0 0 0 1px,
           rgba(11, 12, 14, 0.05) 0 -1px 0 0 inset;
-        --glow-1: rgba(190, 150, 40, 0.1);
+        --glow-1: rgba(210, 110, 20, 0.1);
         --glow-2: rgba(20, 60, 163, 0.09);
         --glow-3: rgba(2, 25, 59, 0.05);
         color-scheme: light;
@@ -264,13 +266,25 @@
       }
 
       .btn-primary {
-        background: var(--btn-bg);
-        color: var(--btn-fg);
+        background: var(--accent);
+        color: var(--on-accent);
       }
 
       .btn-primary:hover {
-        color: var(--btn-fg);
-        background: var(--fg);
+        color: var(--on-accent);
+        background: var(--accent-hover);
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+        border: 0;
       }
 
       .badge {
@@ -547,31 +561,40 @@
           radial-gradient(circle 260px at 20% 86%, var(--glow-1), transparent);
       }
 
-      /* ── Abertura: primeira tela inteira ── */
+      /* ── Abertura: texto à esquerda, bento à direita ── */
       .hero {
         position: relative;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        min-height: 100vh;
-        min-height: 100svh;
-        padding-top: calc(var(--header-h) + 48px);
-        padding-bottom: 48px;
+        padding-top: calc(var(--header-h) + 32px);
+        padding-bottom: clamp(48px, 7vw, 80px);
       }
 
-      .hero-inner {
-        position: relative;
-        z-index: 1;
-        width: 100%;
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 48px;
+        align-items: center;
       }
 
-      .kicker {
+      .badge-open {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: var(--badge);
+        box-shadow: var(--key);
         color: var(--fg-2);
-        font-size: 11px;
+        font-size: 13px;
         font-weight: 500;
-        text-transform: uppercase;
-        letter-spacing: 0.8px;
         margin-bottom: 24px;
+      }
+
+      .dot-live {
+        flex: none;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #3ddc84;
       }
 
       h1 {
@@ -581,42 +604,119 @@
         letter-spacing: 0.2px;
       }
 
-      .lede {
+      .hero-sub {
+        margin-top: 16px;
+        color: var(--accent);
         font-size: 20px;
+        font-weight: 500;
+        line-height: 1.3;
+      }
+
+      .lede {
+        font-size: 18px;
         line-height: 1.5;
         color: var(--fg-2);
-        max-width: 38em;
+        max-width: 36em;
         margin-top: 24px;
       }
 
-      .facts {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 16px;
-        margin-top: 64px;
+      .hero-now {
+        margin-top: 16px;
+        color: var(--fg-2);
+        font-size: 12px;
       }
 
-      .facts > div {
+      .hero-cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 32px;
+      }
+
+      .hero-cta .btn {
+        padding: 12px 16px;
+      }
+
+      .bento {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .metric {
         padding: 24px;
         background: var(--card);
         border-radius: 16px;
         box-shadow: var(--key);
       }
 
-      .facts dt {
-        font-family: var(--mono);
-        font-size: 11px;
-        font-weight: 500;
-        text-transform: uppercase;
-        letter-spacing: 0.8px;
-        color: var(--fg-2);
-        margin-bottom: 8px;
+      .metric-num {
+        color: var(--accent);
+        font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+        font-weight: 600;
+        line-height: 1.1;
+        letter-spacing: 0.2px;
       }
 
-      .facts dd {
-        font-size: 15px;
-        line-height: 1.5;
-        overflow-wrap: anywhere;
+      .metric-label {
+        margin-top: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.35;
+      }
+
+      .metric-sub {
+        margin-top: 4px;
+        color: var(--fg-2);
+        font-size: 12px;
+        line-height: 1.4;
+      }
+
+      /* Card do Reliquary: vídeo com título e botão por cima, em dourado como o jogo */
+      .hero-rq {
+        position: relative;
+        grid-column: 1 / -1;
+        overflow: hidden;
+        border-radius: 20px;
+        background: #0d0b08;
+        box-shadow: rgba(255, 255, 255, 0.05) 0 1px 0 0 inset, rgba(232, 201, 106, 0.22) 0 0 0 1px;
+      }
+
+      .hero-rq .media {
+        border: 0;
+        border-radius: 0;
+        background: #0f0c14;
+      }
+
+      .hero-rq-over {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 24px;
+        background: linear-gradient(to top, rgba(13, 11, 8, 0.92), rgba(13, 11, 8, 0.35) 55%, transparent);
+        color: #d4c4a0;
+      }
+
+      .hero-rq-title {
+        font-family: "Cinzel", var(--sans);
+        font-size: clamp(1.75rem, 3vw, 2.25rem);
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        line-height: 1.1;
+        color: #e8c96a;
+      }
+
+      .hero-rq-tag {
+        font-size: 12px;
+        color: #cdbd98;
+      }
+
+      .hero-rq .rq-play {
+        margin-top: 8px;
       }
 
       /* ── Seções ── */
@@ -685,6 +785,91 @@
       .case-body .result {
         font-weight: 500;
         color: var(--fg);
+      }
+
+      .case.has-diagram {
+        grid-template-columns: 200px minmax(0, 1fr) minmax(0, 320px);
+      }
+
+      .case-open {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 16px;
+        margin-top: 16px;
+      }
+
+      .case-open p {
+        flex: 1 1 16em;
+        margin-top: 0;
+        font-size: 14px;
+      }
+
+      .case-open .links {
+        display: flex;
+        gap: 8px;
+      }
+
+      /* Diagramas em SVG: traço fino em currentColor e laranja só no destaque */
+      .case-diagram {
+        align-self: center;
+        color: var(--fg-2);
+      }
+
+      .diagram {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-width: 340px;
+        margin: 0 auto;
+      }
+
+      .diagram .d-box {
+        fill: var(--surface);
+        stroke: var(--border-strong);
+        stroke-width: 1;
+      }
+
+      .diagram .d-line {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.25;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .diagram .d-dash {
+        stroke-dasharray: 3 4;
+      }
+
+      .diagram .d-acc {
+        stroke: var(--accent);
+      }
+
+      .diagram .d-acc-fill {
+        fill: var(--accent);
+        stroke: none;
+      }
+
+      .diagram text {
+        fill: var(--fg);
+        font: 500 11px var(--mono);
+        text-anchor: middle;
+        dominant-baseline: central;
+      }
+
+      .diagram text.d-sub {
+        fill: var(--fg-2);
+        font-weight: 400;
+        font-size: 10px;
+      }
+
+      .diagram text.d-left {
+        text-anchor: start;
+      }
+
+      .diagram text.d-acc-text {
+        fill: var(--accent);
       }
 
       .case-body .media {
@@ -884,6 +1069,45 @@
       }
 
       /* ── Ferramentas ── */
+      .stack-groups {
+        display: grid;
+        gap: 16px;
+      }
+
+      .stack-card {
+        padding: 24px;
+        background: var(--card);
+        border-radius: 16px;
+        box-shadow: var(--key);
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 16px;
+      }
+
+      .chips li {
+        padding: 4px 10px;
+        border-radius: 6px;
+        background: var(--badge);
+        box-shadow: inset 0 0 0 1px var(--border-soft);
+        color: var(--fg-2);
+        font-family: var(--mono);
+        font-size: 13px;
+        font-weight: 500;
+      }
+
+      .chips.core li {
+        color: var(--fg);
+        box-shadow: inset 0 0 0 1px var(--border-strong);
+      }
+
+      .subhead {
+        margin: 32px 0 16px;
+      }
+
       .tools {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -957,6 +1181,45 @@
         overflow-wrap: anywhere;
       }
 
+      .contact-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .copy-mail {
+        cursor: pointer;
+        border: 0;
+        gap: 8px;
+      }
+
+      .copy-mail svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      .copy-mail .icon-check {
+        display: none;
+      }
+
+      .copy-mail.copied {
+        color: var(--accent);
+      }
+
+      .copy-mail.copied .icon-check {
+        display: block;
+      }
+
+      .copy-mail.copied .icon-copy {
+        display: none;
+      }
+
+      .footer-cv {
+        text-decoration: underline;
+        text-decoration-color: var(--border-strong);
+      }
+
       .contact-links {
         display: flex;
         flex-wrap: wrap;
@@ -979,8 +1242,25 @@
 
       /* ── Responsivo ── */
       @media (max-width: 900px) {
-        .facts {
+        .hero-grid {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 40px;
+        }
+
+        .bento {
           grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .metric:nth-child(3) {
+          grid-column: 1 / -1;
+        }
+
+        .case.has-diagram {
+          grid-template-columns: 200px minmax(0, 1fr);
+        }
+
+        .case-diagram {
+          grid-column: 2;
         }
 
         .reliquary {
@@ -1045,8 +1325,13 @@
           font-size: 14px;
         }
 
-        .case {
+        .case,
+        .case.has-diagram {
           grid-template-columns: minmax(0, 1fr);
+        }
+
+        .case-diagram {
+          grid-column: 1;
         }
 
         .projects,
@@ -1120,8 +1405,16 @@
           display: none;
         }
 
-        .facts {
+        .bento {
           grid-template-columns: minmax(0, 1fr);
+        }
+
+        .metric {
+          padding: 16px;
+        }
+
+        .hero-rq-over {
+          padding: 16px;
         }
 
         .edu li {
@@ -1137,7 +1430,7 @@
         .case,
         .project,
         .tools > div,
-        .facts > div {
+        .stack-card {
           padding: 16px;
         }
 
@@ -1270,34 +1563,54 @@
 
     <main id="content">
       <section class="hero" aria-labelledby="name">
-        <div class="wrap hero-inner">
-          <p class="kicker mono" data-i18n="hero.kicker">Senior front-end developer, full stack scope · São Paulo, Brazil</p>
-          <h1 id="name">Jonatas Mattos</h1>
-          <p class="lede" data-i18n="hero.lede">
-            I've been building front-ends in React, Next.js and TypeScript for
-            over ten years, and today also a mobile app in React Native, with
-            NestJS on the back-end when the product calls for it. I come from
-            game design, and it shows in how I treat interaction, feedback and
-            detail.
-          </p>
-          <dl class="facts">
-            <div>
-              <dt data-i18n="facts.nowLabel">Now</dt>
-              <dd data-i18n="facts.now">Front-end developer at WeScore since July 2024</dd>
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="badge-open"><span class="dot-live" aria-hidden="true"></span><span data-i18n="hero.badge">Open to senior front-end and full stack roles</span></p>
+            <h1 id="name">Jonatas Mattos</h1>
+            <p class="hero-sub" data-i18n="hero.sub">Senior front-end developer · Full stack scope · Game design roots</p>
+            <p class="lede" data-i18n="hero.lede">
+              I've been building front-ends in React, Next.js and TypeScript for
+              over ten years, and today also a mobile app in React Native, with
+              NestJS on the back-end when the product calls for it. I come from
+              game design, and it shows in how I treat interaction, feedback and
+              detail.
+            </p>
+            <p class="hero-now mono" data-i18n="hero.now">Now: Front-end developer at WeScore since July 2024</p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="#work" data-i18n="hero.cta1">Explore case studies</a>
+              <a class="btn" href="#contact" data-i18n="hero.cta2">Get in touch →</a>
             </div>
-            <div>
-              <dt data-i18n="facts.openLabel">Open to</dt>
-              <dd data-i18n="facts.open">Senior full stack or front-end roles, remote or hybrid in São Paulo</dd>
+          </div>
+
+          <div class="bento">
+            <div class="metric">
+              <p class="metric-num">67/78</p>
+              <p class="metric-label" data-i18n="metric.screens">screens authored</p>
+              <p class="metric-sub" data-i18n="metric.screensSub">participant portal</p>
             </div>
-            <div>
-              <dt data-i18n="facts.eduLabel">Education</dt>
-              <dd data-i18n="facts.edu">Game design (UNIFACS) and digital games (FATEC)</dd>
+            <div class="metric">
+              <p class="metric-num">93%</p>
+              <p class="metric-label" data-i18n="metric.code">of the mobile app's code</p>
+              <p class="metric-sub">React Native</p>
             </div>
-            <div>
-              <dt data-i18n="facts.contactLabel">Contact</dt>
-              <dd><a href="mailto:jonidefjan@gmail.com">jonidefjan@gmail.com</a></dd>
+            <div class="metric">
+              <p class="metric-num">14</p>
+              <p class="metric-label" data-i18n="metric.years">years of experience</p>
+              <p class="metric-sub" data-i18n="metric.yearsSub">design, front-end and full stack</p>
             </div>
-          </dl>
+            <div class="hero-rq">
+              <div class="media">
+                <video muted loop playsinline preload="none" poster="media/reliquary.jpg" aria-label="Reliquary gameplay: the hero fights waves of enemies in a 3D pixel-art arena" data-i18n-attr="aria-label:media.reliquary">
+                  <source src="media/reliquary.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <div class="hero-rq-over">
+                <p class="hero-rq-title">Reliquary</p>
+                <p class="hero-rq-tag mono" data-i18n="hero.rqTag">3D pixel-art roguelite · Three.js · WebGL</p>
+                <a class="rq-play" href="./game/" data-i18n="hero.rqPlay">▶ Play</a>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1313,7 +1626,7 @@
           </p>
 
           <div class="cases">
-            <article class="case card">
+            <article class="case card has-diagram">
               <p class="case-figure"><span>3</span><small data-i18n="case1.figureLabel">decoders in sequence</small></p>
               <div class="case-body">
                 <h3 data-i18n="case1.title">A boleto reader in the phone's browser</h3>
@@ -1326,15 +1639,42 @@
                   before showing it.
                 </p>
                 <p class="result" data-i18n="case1.result">A boleto read in seconds, with no server and no typing.</p>
+                <div class="case-open">
+                  <p data-i18n="case1.open">boleto-reader is the open-source version of the same reader.</p>
+                  <div class="links">
+                    <a class="btn btn-primary" href="https://jonidefjan.github.io/boleto-reader/" data-i18n="projects.demo">Live demo</a>
+                    <a class="btn" href="https://github.com/jonidefjan/boleto-reader" data-i18n="case1.code">Code</a>
+                  </div>
+                </div>
                 <div class="media">
                   <video muted loop playsinline preload="none" poster="media/boleto-reader.jpg" aria-label="Recording of the boleto reader in a mobile browser, reading a boleto and showing the decoded data" data-i18n-attr="aria-label:media.boleto">
                     <source src="media/boleto-reader.mp4" type="video/mp4" />
                   </video>
                 </div>
               </div>
+              <div class="case-diagram">
+                <svg class="diagram" viewBox="0 0 320 404" role="img" aria-label="Diagram: camera, photo or PDF go through three decoders in sequence, each used only if the previous one fails, then FEBRABAN validation and the boleto data" data-i18n-attr="aria-label:diag1.label">
+                  <rect class="d-box " x="8" y="4" width="88" height="28" rx="8" /><text x="52" y="18" data-i18n="diag1.camera">Camera</text>
+                  <rect class="d-box " x="116" y="4" width="88" height="28" rx="8" /><text x="160" y="18" data-i18n="diag1.photo">Photo</text>
+                  <rect class="d-box " x="224" y="4" width="88" height="28" rx="8" /><text x="268" y="18">PDF</text>
+                  <path class="d-line" d="M52 32 V44 H160 M160 32 V56 M268 32 V44 H160" />
+                  <path class="d-line" d="M156 50 L160 56 L164 50" />
+                  <rect class="d-box " x="40" y="56" width="240" height="36" rx="8" /><text x="160" y="74">1 · BarcodeDetector</text>
+                  <path class="d-line d-dash" d="M160 92 V128" /><path class="d-line" d="M156 122 L160 128 L164 122" />
+                  <text class="d-sub d-left" x="170" y="110" data-i18n="diag1.fails">if it fails</text>
+                  <rect class="d-box " x="40" y="128" width="240" height="36" rx="8" /><text x="160" y="146">2 · zxing-wasm</text>
+                  <path class="d-line d-dash" d="M160 164 V200" /><path class="d-line" d="M156 194 L160 200 L164 194" />
+                  <text class="d-sub d-left" x="170" y="182" data-i18n="diag1.fails">if it fails</text>
+                  <rect class="d-box " x="40" y="200" width="240" height="36" rx="8" /><text x="160" y="218" data-i18n="diag1.itf">3 · ITF reader in JS</text>
+                  <path class="d-line d-acc" d="M280 74 H300 V290 H280 M280 146 H300 M280 218 H300" />
+                  <rect class="d-box " x="40" y="272" width="240" height="36" rx="8" /><text x="160" y="290" data-i18n="diag1.febraban">FEBRABAN validation</text>
+                  <path class="d-line d-acc" d="M160 308 V344 M156 338 L160 344 L164 338" />
+                  <rect class="d-box d-acc" x="40" y="344" width="240" height="36" rx="8" /><text class="d-acc-text" x="160" y="362" data-i18n="diag1.result">Boleto data</text>
+                </svg>
+              </div>
             </article>
 
-            <article class="case card">
+            <article class="case card has-diagram">
               <p class="case-figure"><span>93%</span><small data-i18n="case2.figureLabel">of the app's code</small></p>
               <div class="case-body">
                 <h3 data-i18n="case2.title">A biometric session in the React Native app</h3>
@@ -1346,6 +1686,18 @@
                   covered by 47 tests that run in CI.
                 </p>
                 <p class="result" data-i18n="case2.result">A session that stays on the device and only opens with the user's biometrics.</p>
+              </div>
+              <div class="case-diagram">
+                <svg class="diagram" viewBox="0 0 320 300" role="img" aria-label="Diagram: the user's biometrics (fingerprint or face) make the Keystore or Keychain release the token, which opens the session in the app; the flow has 47 tests in CI" data-i18n-attr="aria-label:diag2.label">
+                  <rect class="d-box " x="40" y="4" width="240" height="48" rx="8" /><text x="160" y="22" data-i18n="diag2.bio">Biometrics</text><text class="d-sub" x="160" y="39" data-i18n="diag2.bioSub">fingerprint or face</text>
+                  <path class="d-line" d="M160 52 V92" /><path class="d-line" d="M156 86 L160 92 L164 86" />
+                  <rect class="d-box " x="40" y="92" width="240" height="48" rx="8" /><text x="160" y="110">Keystore / Keychain</text><text class="d-sub" x="160" y="127" data-i18n="diag2.release">releases the token</text>
+                  <path class="d-line d-acc" d="M160 140 V180 M156 174 L160 180 L164 174" />
+                  <rect class="d-box d-acc" x="40" y="180" width="240" height="48" rx="8" /><text class="d-acc-text" x="160" y="204" data-i18n="diag2.session">App session</text>
+                  <rect class="d-box " x="80" y="254" width="160" height="32" rx="16" />
+                  <path class="d-line d-acc" d="M100 270 L105 275 L114 264" />
+                  <text x="176" y="270" data-i18n="diag2.tests">47 tests in CI</text>
+                </svg>
               </div>
             </article>
 
@@ -1379,7 +1731,7 @@
               </div>
             </article>
 
-            <article class="case card">
+            <article class="case card has-diagram">
               <p class="case-figure"><span>MFA</span><small data-i18n="case4.figureLabel">on sensitive operations</small></p>
               <div class="case-body">
                 <h3 data-i18n="case4.title">Security and fraud prevention</h3>
@@ -1391,6 +1743,19 @@
                   when their personal data changes in a suspicious way.
                 </p>
                 <p class="result" data-i18n="case4.result">Fewer ways in, and a clear signal when something looks wrong.</p>
+              </div>
+              <div class="case-diagram">
+                <svg class="diagram" viewBox="0 0 320 272" role="img" aria-label="Diagram: layers from the outside in, CSP with nonce, SRI, MFA on sensitive operations and, at the center, the suspicious-change alert" data-i18n-attr="aria-label:diag4.label">
+                  <rect class="d-box " x="1" y="1" width="318" height="270" rx="16" />
+                  <text class="d-left" x="18" y="22" data-i18n="diag4.csp">CSP with nonce</text>
+                  <rect class="d-box " x="17" y="40" width="286" height="214" rx="12" />
+                  <text class="d-left" x="34" y="60">SRI</text>
+                  <rect class="d-box " x="33" y="76" width="254" height="162" rx="10" />
+                  <text class="d-left" x="50" y="96" data-i18n="diag4.mfa">MFA on sensitive operations</text>
+                  <rect class="d-box d-acc" x="49" y="114" width="222" height="108" rx="8" />
+                  <circle class="d-acc-fill" cx="160" cy="146" r="4" />
+                  <text class="d-acc-text" x="160" y="176" data-i18n="diag4.alert">Suspicious-change alert</text>
+                </svg>
               </div>
             </article>
           </div>
@@ -1538,30 +1903,65 @@
         <div class="section-head">
           <h2 id="tools-title" data-i18n="tools.title">Tools</h2>
         </div>
-        <dl class="tools">
-          <div>
-            <dt>Front-end</dt>
-            <dd data-i18n="tools.frontend">React, Next.js, TypeScript, JavaScript, HTML and CSS, Tailwind CSS, shadcn/ui, Framer Motion. Also Vue.js 3, AngularJS, Bootstrap, LESS and SASS.</dd>
+        <div class="stack-groups">
+          <div class="stack-card">
+            <h3 data-i18n="tools.coreLabel">Core stack (daily)</h3>
+            <ul class="chips core">
+              <li>React</li>
+              <li>Next.js</li>
+              <li>TypeScript</li>
+              <li>React Native</li>
+              <li>Node.js</li>
+              <li>NestJS</li>
+              <li>Tailwind CSS</li>
+              <li>Redux Toolkit</li>
+              <li>React Hook Form</li>
+              <li>Zod</li>
+              <li>Jest</li>
+              <li>GitHub Actions</li>
+              <li>Docker</li>
+            </ul>
           </div>
+          <div class="stack-card">
+            <h3 data-i18n="tools.prevLabel">Previous experience and ecosystem</h3>
+            <ul class="chips">
+              <li>JavaScript</li>
+              <li>HTML and CSS</li>
+              <li>shadcn/ui</li>
+              <li>Framer Motion</li>
+              <li>Context API</li>
+              <li>Axios</li>
+              <li>TanStack Table</li>
+              <li>Vue.js 3</li>
+              <li>AngularJS</li>
+              <li>Bootstrap</li>
+              <li>LESS</li>
+              <li>SASS</li>
+              <li>Fastify</li>
+              <li>PHP</li>
+              <li>REST</li>
+              <li>GraphQL</li>
+              <li>PostgreSQL</li>
+              <li>MySQL</li>
+              <li>MariaDB</li>
+              <li>Git</li>
+              <li>Azure</li>
+              <li>Sentry</li>
+              <li>TDD</li>
+              <li>Scrum</li>
+              <li>JIRA</li>
+            </ul>
+          </div>
+        </div>
+        <h3 class="subhead" data-i18n="tools.practicesLabel">Practices</h3>
+        <dl class="tools">
           <div>
             <dt data-i18n="tools.perfLabel">Web performance</dt>
             <dd data-i18n="tools.perf">Core Web Vitals, Chrome DevTools traces, lazy loading, Next.js Image, caching, compression and CDNs.</dd>
           </div>
           <div>
-            <dt data-i18n="tools.backendLabel">Back-end and data</dt>
-            <dd data-i18n="tools.backend">Node.js, NestJS, Fastify, PHP, REST and GraphQL. PostgreSQL, MySQL and MariaDB.</dd>
-          </div>
-          <div>
             <dt data-i18n="tools.securityLabel">Security</dt>
             <dd data-i18n="tools.security">JWT with refresh token rotation, OAuth2/SSO, MFA, RBAC, CSRF and XSS protection, rate limiting, CSP and HSTS.</dd>
-          </div>
-          <div>
-            <dt data-i18n="tools.stateLabel">State and forms</dt>
-            <dd>Redux Toolkit, Context API, React Hook Form, Zod, Axios, TanStack Table.</dd>
-          </div>
-          <div>
-            <dt data-i18n="tools.deliveryLabel">Delivery</dt>
-            <dd data-i18n="tools.delivery">Git, GitHub Actions, Docker, Azure, Sentry, Jest, TDD, Scrum and JIRA.</dd>
           </div>
           <div>
             <dt data-i18n="tools.aiLabel">AI in my workflow</dt>
@@ -1594,8 +1994,22 @@
           <h2 id="contact-title" data-i18n="contact.title">Contact</h2>
         </div>
         <div>
-          <a class="contact-mail" href="mailto:jonidefjan@gmail.com">jonidefjan@gmail.com</a>
+          <div class="contact-row">
+            <a class="contact-mail" id="contact-mail" href="mailto:jonidefjan@gmail.com">jonidefjan@gmail.com</a>
+            <button type="button" class="btn copy-mail" data-copy="jonidefjan@gmail.com">
+              <svg class="icon-copy" viewBox="0 0 16 16" aria-hidden="true">
+                <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4" />
+                <path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H3.5A1.5 1.5 0 0 0 2 3v5.5A1.5 1.5 0 0 0 3.5 10H4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+              </svg>
+              <svg class="icon-check" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span class="copy-label" data-i18n="contact.copy">Copy email</span>
+            </button>
+          </div>
+          <p class="sr-only" id="copy-status" aria-live="polite"></p>
           <ul class="contact-links">
+            <li><a class="btn btn-primary" href="cv/jonatas-mattos-cv-en.pdf" download data-i18n-attr="href:contact.cvHref" data-i18n="contact.cv">Download CV (PDF)</a></li>
             <li><a href="https://www.linkedin.com/in/jonatas-mattos-72192032/" rel="me">LinkedIn</a></li>
             <li><a href="https://github.com/jonidefjan" rel="me">GitHub</a></li>
             <li><a href="./game/">Reliquary</a></li>
@@ -1608,6 +2022,7 @@
       <div class="wrap footer-inner mono">
         <span>© 2026 Jonatas Mattos · São Paulo</span>
         <span data-i18n="footer.note">Built by hand, no framework</span>
+        <a class="footer-cv" href="cv/jonatas-mattos-cv-en.pdf" download data-i18n-attr="href:contact.cvHref" data-i18n="contact.cv">Download CV (PDF)</a>
       </div>
     </footer>
 
@@ -1621,6 +2036,8 @@
         "lang.label": "Language",
         "theme.toDark": "Switch to dark mode",
         "theme.toLight": "Switch to light mode",
+        "contact.copied": "Copied!",
+        "contact.selected": "Selected: press Ctrl+C",
       };
 
       window.LOCALES["pt-BR"] = {
@@ -1645,16 +2062,20 @@
         "theme.toDark": "Mudar para o modo escuro",
         "theme.toLight": "Mudar para o modo claro",
 
-        "hero.kicker": "Desenvolvedor front-end sênior, escopo full stack · São Paulo",
         "hero.lede":
           "Faço front-end em React, Next.js e TypeScript há mais de dez anos e, hoje, também um app mobile em React Native, com NestJS no back-end quando o produto pede. Venho do game design, e isso aparece no cuidado com interação, resposta e detalhe.",
-        "facts.nowLabel": "Agora",
-        "facts.now": "Front-end na WeScore desde julho de 2024",
-        "facts.openLabel": "Aberto a",
-        "facts.open": "Vagas full stack ou front-end sênior, remotas ou híbridas em SP",
-        "facts.eduLabel": "Formação",
-        "facts.edu": "Game design (UNIFACS) e jogos digitais (FATEC)",
-        "facts.contactLabel": "Contato",
+        "hero.badge": "Aberto a vagas sênior de front-end e full stack",
+        "hero.sub": "Desenvolvedor front-end sênior · Escopo full stack · Raízes em game design",
+        "hero.now": "Agora: front-end na WeScore desde julho de 2024",
+        "hero.cta1": "Ver os cases",
+        "hero.cta2": "Fale comigo →",
+        "metric.screens": "telas escritas",
+        "metric.screensSub": "portal do participante",
+        "metric.code": "do código do app mobile",
+        "metric.years": "anos de experiência",
+        "metric.yearsSub": "design, front-end e full stack",
+        "hero.rqTag": "Roguelite 3D com cara de pixel art · Three.js · WebGL",
+        "hero.rqPlay": "▶ Jogar",
 
         "work.title": "Trabalho selecionado",
         "work.intro":
@@ -1665,6 +2086,16 @@
         "case1.body":
           "Pagar um boleto pelo celular significava digitar 47 dígitos à mão. Criei um leitor que roda no navegador do celular e pega o código pela câmera, por uma foto ou por um PDF. Ele tenta três decodificadores em sequência, cada um assumindo onde o anterior falha, e confere todo resultado com as regras da FEBRABAN antes de mostrá-lo.",
         "case1.result": "Boleto lido em segundos, sem servidor e sem digitar.",
+        "case1.open": "O boleto-reader é a versão de código aberto do mesmo leitor.",
+        "case1.code": "Código",
+        "diag1.label":
+          "Diagrama: câmera, foto ou PDF passam por três decodificadores em sequência, cada um usado só se o anterior falhar, depois a validação FEBRABAN e os dados do boleto",
+        "diag1.camera": "Câmera",
+        "diag1.photo": "Foto",
+        "diag1.fails": "se falhar",
+        "diag1.itf": "3 · Leitor ITF em JS",
+        "diag1.febraban": "Validação FEBRABAN",
+        "diag1.result": "Dados do boleto",
 
         "case2.figureLabel": "do código do app",
         "case2.title": "Sessão biométrica no app em React Native",
@@ -1672,6 +2103,13 @@
           "O app precisava manter a pessoa logada sem deixar um token utilizável no aparelho. Prendi o token da sessão à biometria, guardado no Keystore do Android e no Keychain do iOS, então lê-lo exige a digital ou o rosto do usuário. O fluxo é coberto por 47 testes que rodam no CI.",
         "case2.result":
           "Uma sessão que fica no aparelho e só abre com a biometria do usuário.",
+        "diag2.label":
+          "Diagrama: a biometria do usuário (digital ou rosto) faz o Keystore ou o Keychain liberar o token, que abre a sessão no app; o fluxo tem 47 testes no CI",
+        "diag2.bio": "Biometria",
+        "diag2.bioSub": "digital ou rosto",
+        "diag2.release": "libera o token",
+        "diag2.session": "Sessão no app",
+        "diag2.tests": "47 testes no CI",
 
         "case3.figureLabel": "telas em ~7 semanas",
         "case3.title": "Um portal, várias campanhas",
@@ -1686,6 +2124,11 @@
         "case4.body":
           "As contas guardam dados pessoais e recompensas, então reforcei a plataforma em camadas: autenticação multifator em operações sensíveis, Content Security Policy com nonce, Subresource Integrity em scripts de terceiros e um alerta que avisa o usuário quando seus dados pessoais mudam de forma suspeita.",
         "case4.result": "Menos portas de entrada e um sinal claro quando algo parece errado.",
+        "diag4.label":
+          "Diagrama: camadas de fora para dentro, CSP com nonce, SRI, MFA em operações sensíveis e, no centro, o alerta de mudança suspeita",
+        "diag4.csp": "CSP com nonce",
+        "diag4.mfa": "MFA em operações sensíveis",
+        "diag4.alert": "Alerta de mudança suspeita",
 
         "projects.title": "Projetos",
         "rq.label": "Jogo autoral · em desenvolvimento, jogável",
@@ -1753,21 +2196,15 @@
           "SHIFT INC, GoUp Digital, Elocc, Wunderman e Evolution Digital.",
 
         "tools.title": "Ferramentas",
-        "tools.frontend":
-          "React, Next.js, TypeScript, JavaScript, HTML e CSS, Tailwind CSS, shadcn/ui, Framer Motion. Também Vue.js 3, AngularJS, Bootstrap, LESS e SASS.",
+        "tools.coreLabel": "Stack principal (dia a dia)",
+        "tools.prevLabel": "Experiência anterior e ecossistema",
+        "tools.practicesLabel": "Práticas",
         "tools.perfLabel": "Performance web",
         "tools.perf":
           "Core Web Vitals, trace do Chrome DevTools, lazy loading, Next.js Image, cache, compressão e CDN.",
-        "tools.backendLabel": "Back-end e dados",
-        "tools.backend":
-          "Node.js, NestJS, Fastify, PHP, REST e GraphQL. PostgreSQL, MySQL e MariaDB.",
         "tools.securityLabel": "Segurança",
         "tools.security":
           "JWT com refresh token rotation, OAuth2/SSO, MFA, RBAC, CSRF e XSS, rate limiting, CSP e HSTS.",
-        "tools.stateLabel": "Estado e formulários",
-        "tools.deliveryLabel": "Entrega",
-        "tools.delivery":
-          "Git, GitHub Actions, Docker, Azure, Sentry, Jest, TDD, Scrum e JIRA.",
         "tools.aiLabel": "IA no fluxo de trabalho",
         "tools.ai":
           "Claude Code para pair programming, revisão, refatoração e depuração; ChatGPT e Copilot em tarefas pontuais.",
@@ -1785,6 +2222,11 @@
           "Português nativo. Inglês intermediário avançado (B2), com leitura técnica e escrita fluentes.",
 
         "contact.title": "Contato",
+        "contact.copy": "Copiar e-mail",
+        "contact.copied": "Copiado!",
+        "contact.selected": "Selecionado: aperte Ctrl+C",
+        "contact.cv": "Baixar CV (PDF)",
+        "contact.cvHref": "cv/jonatas-mattos-cv-pt-br.pdf",
         "footer.note": "Feito à mão, sem framework",
       };
     </script>
@@ -2000,6 +2442,64 @@
           motionOff.addEventListener("change", askBg);
           sizeBg();
           askBg();
+        }
+
+        // ─── Copiar e-mail ───
+        const copyButton = document.querySelector(".copy-mail");
+        const copyStatus = document.getElementById("copy-status");
+        const mailLink = document.getElementById("contact-mail");
+        let copyTimer = 0;
+
+        function selectMail() {
+          // Reserva: se a área de transferência falhar, deixa o e-mail selecionado
+          if (!mailLink) return;
+          const range = document.createRange();
+          range.selectNodeContents(mailLink);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+        }
+
+        // Retorno no botão e no aria-live por 2 s: "Copiado!" ou, sem cópia, como copiar à mão
+        function showStatus(key, copied) {
+          const label = copyButton.querySelector(".copy-label");
+          copyButton.classList.toggle("copied", copied);
+          label.textContent = t(key);
+          copyStatus.textContent = t(key);
+          clearTimeout(copyTimer);
+          copyTimer = setTimeout(() => {
+            copyButton.classList.remove("copied");
+            label.textContent = t("contact.copy");
+            copyStatus.textContent = "";
+          }, copied ? 2000 : 3500);
+        }
+
+        function showCopied() {
+          showStatus("contact.copied", true);
+        }
+
+        // Reserva da reserva: seleciona e tenta o execCommand antigo, que alguns navegadores
+        // ainda aceitam quando a Clipboard API é recusada
+        function fallbackCopy() {
+          selectMail();
+          let copied = false;
+          try {
+            copied = document.execCommand("copy");
+          } catch {
+            copied = false;
+          }
+          showStatus(copied ? "contact.copied" : "contact.selected", copied);
+        }
+
+        if (copyButton) {
+          copyButton.addEventListener("click", () => {
+            const text = copyButton.dataset.copy;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(showCopied, fallbackCopy);
+            } else {
+              fallbackCopy();
+            }
+          });
         }
 
         // ─── Vídeos ───
